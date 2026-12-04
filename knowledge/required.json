@@ -319,6 +319,8 @@
     "app0.own-effects",
     "app0.unknowns",
     "app0.dsp-model-update",
+    "app0.companion-delay-tables",
+    "app0.partition-bias",
     "app0.mfx-thumb-groups",
     "app0.encrypted",
     "app0.pairs",

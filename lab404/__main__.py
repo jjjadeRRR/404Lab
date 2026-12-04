@@ -17,6 +17,10 @@ def main(argv=None):
     p = sub.add_parser('identify', help='say what an APP1 is, or that it is unknown')
     p.add_argument('file')
     p.add_argument('--json', action='store_true')
+    p = sub.add_parser('inspect-app0', help='read-only inspection of an APP0 (BMC) container and open MFX catalogue')
+    p.add_argument('file')
+    p.add_argument('--type', type=int, dest='mfx_type', default=None, help='inspect one MFX catalogue entry by type number')
+    p.add_argument('--json', action='store_true')
     sub.add_parser('map', help='scatter table: what startup puts where').add_argument('file')
     p = sub.add_parser('read', help='hex bytes at a runtime address')
     p.add_argument('file')
@@ -133,6 +137,18 @@ def main(argv=None):
             with open(a.file, 'rb') as f:
                 result = identify(f.read())
             print(json.dumps(result, indent=1) if a.json else explain(result))
+            return 0 if result['status'] == 'known' else 3
+        if a.command == 'inspect-app0':
+            from .app0 import App0Error, explain_app0, inspect_app0
+            try:
+                with open(a.file, 'rb') as f:
+                    result = inspect_app0(f.read(), a.mfx_type)
+            except App0Error as e:
+                print(f'refused: {e}', file=sys.stderr)
+                return 2
+            print(json.dumps(result, indent=1) if a.json else explain_app0(result))
+            if not result['crc_ok']:
+                return 1
             return 0 if result['status'] == 'known' else 3
         if a.command == 'build':
             from .build import BuildError, build

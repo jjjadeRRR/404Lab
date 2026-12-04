@@ -9,6 +9,7 @@
 | Capability | Coverage | Notes |
 |---|---|---|
 | `identify` | Stock 3.02–5.52, DOOM OS 0.6–0.7.4, Tampal | Hash-based identification; Side-Piece hash not yet recorded |
+| `inspect-app0` | Stock APP0 3.02–5.52 (read-only) | Verifies container header, outer CRC-32, MFX DSP framing, and companion tables |
 | `verify-knowledge` | Stock 5.52, DOOM OS 0.7.2, 0.7.3, 0.7.4 | 868 byte checks across stock and DOOM OS facts (208 checks on 0.7.4) |
 | `mods/` examples | Stock 5.52, DOOM OS 0.7.3, DOOM OS 0.7.4 | `demo_counter`, `quick_system`, `fault_screen` verified on DM-404 |
 | `package` route | Stock 5.52, DOOM OS 0.7.3, DOOM OS 0.7.4 | Verified on DM-404 for additive mods (`quick_system`) |

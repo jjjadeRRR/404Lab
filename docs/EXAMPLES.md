@@ -24,9 +24,10 @@ python -m lab404 dis FILE ADDRESS
 python -m lab404 xrefs FILE ADDRESS
 python -m lab404 find FILE TEXT
 python -m lab404 verify-knowledge FILE
+python -m lab404 inspect-app0 APP0_FILE --type 45
 ```
 
-Unidentified images can be inspected with read/disassembly commands, though `build` requires a supported, hash-verified base. `APP1` disassembly commands do not apply to `APP0` (BMC) images. `xrefs` detects direct branches and literal pointer words, not computed calls; `verify-knowledge` validates SHA-256 byte checks, not prose claims.
+Unidentified images can be inspected with read/disassembly commands, though `build` requires a supported, hash-verified base. `APP1` disassembly commands do not apply to `APP0` (BMC) images; use `inspect-app0` for read-only `APP0` container, outer CRC-32, and MFX catalogue checks. `xrefs` detects direct branches and literal pointer words, not computed calls; `verify-knowledge` validates SHA-256 byte checks, not prose claims.
 
 ## Minimal Function-Entry Hook (`demo_counter`)
 

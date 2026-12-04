@@ -1091,6 +1091,56 @@
      "source": "2026-11-25, Roland Plug-Out SDK reference model at 83ead8f92d3f9cf5fedfbb57a543dadcc9cc11c2. See knowledge/notes/app0-factory-mfx-update.md."
     }
    ]
+  },
+  {
+   "id": "app0.partition-bias",
+   "claim": "In all five examined SP APP0 files (3.02, 4.04, 5.01, 5.50, 5.52), header offset 0x30 holds 0x000C0040 and 0x40 holds 0x000C0060, matching the RPG69_C0A_up.bin partition header offsets on MC-101 where QSPI0 0x000000-0x0BFFFF is Sector 0 and the C0A container starts at 0x0C0000. Subtracting the 0x60 header size from 0x000C0060 gives the exact 0xC0000 file-to-pointer bias used throughout the open DSP region (app0.pairs, app0.dsp-loader-trace), and 0x0C0000 plus the 0x240000 file size spans 0x0C0000-0x300000. Physical flash partition placement on the SP BMC chip remains unverified without a direct flash read.",
+   "topic": "app0",
+   "firmware": [
+    "stock-3.02",
+    "stock-4.04",
+    "stock-5.01",
+    "stock-5.50",
+    "stock-5.52"
+   ],
+   "status": "verified",
+   "evidence": [
+    {
+     "label": "BYTES",
+     "source": "2026-12-04, header offsets 0x30 and 0x40, file size 0x240000 and open DSP descriptor addresses in SP APP0 3.02, 4.04, 5.01, 5.50 and 5.52; checked by lab404/app0.py."
+    },
+    {
+     "label": "DOC",
+     "source": "MC-101 firmware container and QSPI0 layout study at 6b62129b7a2fcb74f73e690e357c2f3cde255ef6 (RPG69_C0A_up.bin header offsets 0x30 = 0x000C0040, 0x40 = 0x000C0060)."
+    },
+    {
+     "label": "HYPOTHESIS",
+     "source": "Physical Sector 0 and 0x0C0000 partition layout on the SP BMC external SPI NOR flash inferred from matching container header fields."
+    }
+   ]
+  },
+  {
+   "id": "app0.companion-delay-tables",
+   "claim": "Every companion block referenced by the SP APP0 MFX catalogue (50 entries in 3.02, 49 in 4.04 through 5.52) is a multiple of 8 bytes ending with two zero words, where each nonzero 8-byte record has word1 aligned to bit 20 (slot << 20) and word0 bits 20-30 clear. In 5.52, the 16 memoryless effects (Bypass, Filter+Drive, Isolator, Crusher, Phaser, Overdrive, Distortion, WrmSaturator, Tremolo/Pan, Wah, Equalizer, Ring Mod, Slicer, Super Filter, Vocoder, Sub Sonic) hold a single 8-byte zero terminator, while the 33 time-based, pitch, dynamics and looper effects carry nonzero delay-window records (including 0x54600 = 345600 samples in TimeCtrlDly, 0x69780 = 432000 samples in Stopper/Downer/Scatter/To-Gu-Ro/Back Spin, 6 x 0x1860 in Resonator/Hyper-Reso, and combined 0x2B8A + 0x54600 spans in DJFX Delay). Exact SP hardware register semantics of the record fields remain unverified.",
+   "topic": "app0",
+   "firmware": [
+    "stock-3.02",
+    "stock-4.04",
+    "stock-5.01",
+    "stock-5.50",
+    "stock-5.52"
+   ],
+   "status": "verified",
+   "evidence": [
+    {
+     "label": "BYTES",
+     "source": "2026-12-04, all 246 MFX catalogue companion blocks across SP APP0 3.02, 4.04, 5.01, 5.50 and 5.52 correlated with the stock-5.52 APP1 name table at 0x8020B3D8; verified by lab404/app0.py."
+    },
+    {
+     "label": "HYPOTHESIS",
+     "source": "Delay-ring window role inferred from 48 kHz sample lengths (345600 = 7.2 s, 432000 = 9.0 s) and separation between memoryless and time-based effects."
+    }
+   ]
   }
  ]
 }

@@ -43,7 +43,9 @@ Map in `app0.layout`:
 Evidence and uncertainty about encryption: `app0.encrypted`. Readable parts: `app0.readable`.
 
 The known outer CRC-32 ends before the MFX catalogue (`app0.crc`).
-See `app0.pairs` for catalogue descriptors.
+Header offsets `+0x30 = 0x000C0040` and `+0x40 = 0x000C0060` account for the `0xC0000` pointer bias (`app0.partition-bias`).
+See `app0.pairs` and `app0.companion-delay-tables` for catalogue program and companion delay-window descriptors.
+Use `python -m lab404 inspect-app0 SP404MKII_APP0.bin [--type ID] [--json]` for read-only verification of the container header, outer CRC-32, MFX framing and companion tables.
 
 ## Research notes
 
