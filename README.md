@@ -6,7 +6,7 @@
 
 Open knowledge base with SHA-256 verifiable facts and CLI toolchain (`lab404`) for analyzing, building, and verifying Roland SP-404MKII firmware mods (stock 5.52 and DOOM OS 0.7.x). Designed for both manual firmware reverse-engineering and coding-agent workflows.
 
-Early research toolchain: 404Lab **ships no firmware** (bring your own `SP404MKII_APP1.bin`) and is **not affiliated** with or endorsed by Roland. Example mods are verified on the emulator; one `quick_system` build (DOOM OS 0.7.4) has been tested on a physical **unit**, whereas builds produced through `package` have not been run on hardware. See [Hardware Findings](docs/ON_A_UNIT.md) and [Status](docs/STATUS.md).
+404Lab **ships no firmware** (bring your own `SP404MKII_APP1.bin`) and is **not affiliated** with or endorsed by Roland. Example mods are verified on the emulator; one `quick_system` build (DOOM OS 0.7.4) has been tested on a physical **unit**, whereas builds produced through `package` have not been run on hardware. See [Hardware Findings](docs/ON_A_UNIT.md) and [Status](docs/STATUS.md).
 
 ## How it works
 
