@@ -1,640 +1,566 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 724">
   <title>404Lab emulator control panel</title>
-  <rect x="0.00" y="0.00" width="444.00" height="724.00" fill="#13161C" stroke="#3B4252" />
-  <rect x="12.00" y="12.00" width="420.00" height="702.00" fill="#1F232C" stroke="#323846" />
-  <line x1="28.00" y1="22.00" x2="416.00" y2="22.00" fill="none" stroke="#E8743B" />
-  <ellipse cx="22.00" cy="22.00" rx="3.50" ry="3.50" fill="#2C323F" stroke="#4E576B" />
-  <ellipse cx="422.00" cy="22.00" rx="3.50" ry="3.50" fill="#2C323F" stroke="#4E576B" />
-  <ellipse cx="22.00" cy="704.00" rx="3.50" ry="3.50" fill="#2C323F" stroke="#4E576B" />
-  <ellipse cx="422.00" cy="704.00" rx="3.50" ry="3.50" fill="#2C323F" stroke="#4E576B" />
-  <ellipse cx="219.00" cy="212.00" rx="86.00" ry="86.00" fill="#141820" stroke="#2E3544" />
-  <line x1="28.00" y1="122.00" x2="416.00" y2="122.00" fill="none" stroke="#2D3340" />
-  <line x1="48.60" y1="100.46" x2="46.48" y2="102.58" fill="none" stroke="#555F75" />
-  <line x1="39.92" y1="84.23" x2="37.96" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="41.72" y1="65.91" x2="39.88" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="53.40" y1="51.67" x2="52.29" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="71.02" y1="46.33" x2="71.02" y2="43.33" fill="none" stroke="#555F75" />
-  <line x1="88.64" y1="51.67" x2="89.75" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="100.32" y1="65.91" x2="102.16" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="102.12" y1="84.23" x2="104.08" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="93.44" y1="100.46" x2="95.56" y2="102.58" fill="none" stroke="#555F75" />
-  <ellipse cx="71.02" cy="78.04" rx="30.71" ry="30.71" fill="#0B0D12" stroke="#2E3442" />
-  <ellipse cx="71.02" cy="78.04" rx="26.71" ry="26.71" fill="#20242E" stroke="#3B4252" data-control="VOLUME">
+  <rect x="0.00" y="0.00" width="444.00" height="724.00" fill="#14161A" stroke="#252830" />
+  <rect x="10.00" y="10.00" width="424.00" height="704.00" fill="#1A1C21" stroke="#282B33" />
+  <line x1="24.00" y1="20.00" x2="420.00" y2="20.00" fill="none" stroke="#E07234" />
+  <line x1="24.00" y1="122.00" x2="420.00" y2="122.00" fill="none" stroke="#262932" />
+  <line x1="48.60" y1="100.46" x2="46.48" y2="102.58" fill="none" stroke="#3C414F" />
+  <line x1="39.92" y1="84.23" x2="37.96" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="41.72" y1="65.91" x2="39.88" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="53.40" y1="51.67" x2="52.29" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="71.02" y1="46.33" x2="71.02" y2="43.33" fill="none" stroke="#3C414F" />
+  <line x1="88.64" y1="51.67" x2="89.75" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="100.32" y1="65.91" x2="102.16" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="102.12" y1="84.23" x2="104.08" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="93.44" y1="100.46" x2="95.56" y2="102.58" fill="none" stroke="#3C414F" />
+  <ellipse cx="71.02" cy="78.04" rx="29.71" ry="29.71" fill="#121418" stroke="#2A2E38" />
+  <ellipse cx="71.02" cy="78.04" rx="26.71" ry="26.71" fill="#23262D" stroke="#363B47" data-control="VOLUME">
     <title>VOLUME</title>
   </ellipse>
-  <line x1="81.42" y1="88.44" x2="87.08" y2="94.10" fill="none" stroke="#EEF2FA" />
-  <text x="71.02" y="40.33" font-size="9.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <line x1="81.42" y1="88.44" x2="87.08" y2="94.10" fill="none" stroke="#ECEFF4" />
+  <text x="71.02" y="40.33" font-size="9.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="71.02" y="40.33">VOLUME</tspan>
   </text>
-  <text x="47.02" y="116.75" font-size="6.50" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="47.02" y="116.75" font-size="6.50" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="47.02" y="116.75">MIN</tspan>
   </text>
-  <text x="71.02" y="116.75" font-size="7.50" fill="#94A0B5" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <text x="71.02" y="116.75" font-size="7.50" fill="#858B99" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="71.02" y="116.75">100%</tspan>
   </text>
-  <text x="95.02" y="116.75" font-size="6.50" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="95.02" y="116.75" font-size="6.50" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="95.02" y="116.75">MAX</tspan>
   </text>
-  <line x1="146.84" y1="100.46" x2="144.72" y2="102.58" fill="none" stroke="#555F75" />
-  <line x1="138.16" y1="84.23" x2="136.20" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="139.96" y1="65.91" x2="138.12" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="151.64" y1="51.67" x2="150.53" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="169.26" y1="46.33" x2="169.26" y2="43.33" fill="none" stroke="#555F75" />
-  <line x1="186.88" y1="51.67" x2="187.99" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="198.56" y1="65.91" x2="200.40" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="200.36" y1="84.23" x2="202.32" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="191.68" y1="100.46" x2="193.80" y2="102.58" fill="none" stroke="#555F75" />
-  <ellipse cx="169.26" cy="78.04" rx="30.71" ry="30.71" fill="#0B0D12" stroke="#2E3442" />
-  <ellipse cx="169.26" cy="78.04" rx="26.71" ry="26.71" fill="#20242E" stroke="#3B4252" data-control="CTRL1">
+  <line x1="146.84" y1="100.46" x2="144.72" y2="102.58" fill="none" stroke="#3C414F" />
+  <line x1="138.16" y1="84.23" x2="136.20" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="139.96" y1="65.91" x2="138.12" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="151.64" y1="51.67" x2="150.53" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="169.26" y1="46.33" x2="169.26" y2="43.33" fill="none" stroke="#3C414F" />
+  <line x1="186.88" y1="51.67" x2="187.99" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="198.56" y1="65.91" x2="200.40" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="200.36" y1="84.23" x2="202.32" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="191.68" y1="100.46" x2="193.80" y2="102.58" fill="none" stroke="#3C414F" />
+  <ellipse cx="169.26" cy="78.04" rx="29.71" ry="29.71" fill="#121418" stroke="#2A2E38" />
+  <ellipse cx="169.26" cy="78.04" rx="26.71" ry="26.71" fill="#23262D" stroke="#363B47" data-control="CTRL1">
     <title>CTRL 1</title>
   </ellipse>
-  <line x1="169.26" y1="63.33" x2="169.26" y2="55.33" fill="none" stroke="#EEF2FA" />
-  <text x="169.26" y="40.33" font-size="9.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <line x1="169.26" y1="63.33" x2="169.26" y2="55.33" fill="none" stroke="#ECEFF4" />
+  <text x="169.26" y="40.33" font-size="9.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="169.26" y="40.33">CTRL 1</tspan>
   </text>
-  <text x="169.26" y="116.75" font-size="7.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="169.26" y="116.75" font-size="7.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="169.26" y="116.75">CUTOFF</tspan>
   </text>
-  <line x1="249.08" y1="100.46" x2="246.96" y2="102.58" fill="none" stroke="#555F75" />
-  <line x1="240.40" y1="84.23" x2="238.44" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="242.20" y1="65.91" x2="240.36" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="253.88" y1="51.67" x2="252.77" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="271.50" y1="46.33" x2="271.50" y2="43.33" fill="none" stroke="#555F75" />
-  <line x1="289.12" y1="51.67" x2="290.23" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="300.80" y1="65.91" x2="302.64" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="302.60" y1="84.23" x2="304.56" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="293.92" y1="100.46" x2="296.04" y2="102.58" fill="none" stroke="#555F75" />
-  <ellipse cx="271.50" cy="78.04" rx="30.71" ry="30.71" fill="#0B0D12" stroke="#2E3442" />
-  <ellipse cx="271.50" cy="78.04" rx="26.71" ry="26.71" fill="#20242E" stroke="#3B4252" data-control="CTRL2">
+  <line x1="249.08" y1="100.46" x2="246.96" y2="102.58" fill="none" stroke="#3C414F" />
+  <line x1="240.40" y1="84.23" x2="238.44" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="242.20" y1="65.91" x2="240.36" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="253.88" y1="51.67" x2="252.77" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="271.50" y1="46.33" x2="271.50" y2="43.33" fill="none" stroke="#3C414F" />
+  <line x1="289.12" y1="51.67" x2="290.23" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="300.80" y1="65.91" x2="302.64" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="302.60" y1="84.23" x2="304.56" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="293.92" y1="100.46" x2="296.04" y2="102.58" fill="none" stroke="#3C414F" />
+  <ellipse cx="271.50" cy="78.04" rx="29.71" ry="29.71" fill="#121418" stroke="#2A2E38" />
+  <ellipse cx="271.50" cy="78.04" rx="26.71" ry="26.71" fill="#23262D" stroke="#363B47" data-control="CTRL2">
     <title>CTRL 2</title>
   </ellipse>
-  <line x1="271.50" y1="63.33" x2="271.50" y2="55.33" fill="none" stroke="#EEF2FA" />
-  <text x="271.50" y="40.33" font-size="9.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <line x1="271.50" y1="63.33" x2="271.50" y2="55.33" fill="none" stroke="#ECEFF4" />
+  <text x="271.50" y="40.33" font-size="9.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="271.50" y="40.33">CTRL 2</tspan>
   </text>
-  <text x="271.50" y="116.75" font-size="7.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="271.50" y="116.75" font-size="7.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="271.50" y="116.75">RESONANCE</tspan>
   </text>
-  <line x1="349.87" y1="100.46" x2="347.75" y2="102.58" fill="none" stroke="#555F75" />
-  <line x1="341.19" y1="84.23" x2="339.23" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="342.99" y1="65.91" x2="341.15" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="354.67" y1="51.67" x2="353.56" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="372.29" y1="46.33" x2="372.29" y2="43.33" fill="none" stroke="#555F75" />
-  <line x1="389.91" y1="51.67" x2="391.02" y2="50.01" fill="none" stroke="#555F75" />
-  <line x1="401.59" y1="65.91" x2="403.43" y2="65.14" fill="none" stroke="#555F75" />
-  <line x1="403.39" y1="84.23" x2="405.35" y2="84.62" fill="none" stroke="#555F75" />
-  <line x1="394.71" y1="100.46" x2="396.83" y2="102.58" fill="none" stroke="#555F75" />
-  <ellipse cx="372.29" cy="78.04" rx="30.71" ry="30.71" fill="#0B0D12" stroke="#2E3442" />
-  <ellipse cx="372.29" cy="78.04" rx="26.71" ry="26.71" fill="#20242E" stroke="#3B4252" data-control="CTRL3">
+  <line x1="349.87" y1="100.46" x2="347.75" y2="102.58" fill="none" stroke="#3C414F" />
+  <line x1="341.19" y1="84.23" x2="339.23" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="342.99" y1="65.91" x2="341.15" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="354.67" y1="51.67" x2="353.56" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="372.29" y1="46.33" x2="372.29" y2="43.33" fill="none" stroke="#3C414F" />
+  <line x1="389.91" y1="51.67" x2="391.02" y2="50.01" fill="none" stroke="#3C414F" />
+  <line x1="401.59" y1="65.91" x2="403.43" y2="65.14" fill="none" stroke="#3C414F" />
+  <line x1="403.39" y1="84.23" x2="405.35" y2="84.62" fill="none" stroke="#3C414F" />
+  <line x1="394.71" y1="100.46" x2="396.83" y2="102.58" fill="none" stroke="#3C414F" />
+  <ellipse cx="372.29" cy="78.04" rx="29.71" ry="29.71" fill="#121418" stroke="#2A2E38" />
+  <ellipse cx="372.29" cy="78.04" rx="26.71" ry="26.71" fill="#23262D" stroke="#363B47" data-control="CTRL3">
     <title>CTRL 3</title>
   </ellipse>
-  <line x1="372.29" y1="63.33" x2="372.29" y2="55.33" fill="none" stroke="#EEF2FA" />
-  <text x="372.29" y="40.33" font-size="9.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <line x1="372.29" y1="63.33" x2="372.29" y2="55.33" fill="none" stroke="#ECEFF4" />
+  <text x="372.29" y="40.33" font-size="9.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="372.29" y="40.33">CTRL 3</tspan>
   </text>
-  <text x="372.29" y="116.75" font-size="7.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="372.29" y="116.75" font-size="7.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="372.29" y="116.75">DRIVE</tspan>
   </text>
-  <rect x="147.06" y="171.84" width="144.00" height="80.00" fill="#0B0D12" stroke="#384052" />
-  <rect x="155.06" y="179.84" width="128.00" height="64.00" fill="#05070B" stroke="#2A3140" data-control="OLED">
+  <rect x="147.06" y="171.84" width="144.00" height="80.00" fill="#121418" stroke="#2C303A" />
+  <rect x="155.06" y="179.84" width="128.00" height="64.00" fill="#08090C" stroke="#22262E" data-control="OLED">
     <title>OLED</title>
   </rect>
-  <rect x="51.51" y="145.39" width="78.00" height="38.26" fill="#0B0D12" />
-  <rect x="53.51" y="147.39" width="74.00" height="34.26" fill="#20242E" stroke="#3B4252" data-control="FILTER+DRIVE">
+  <rect x="53.51" y="147.39" width="74.00" height="34.26" fill="#23262D" stroke="#2F333D" data-control="FILTER+DRIVE">
     <title>FILTER+DRIVE</title>
   </rect>
-  <rect x="80.51" y="149.64" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="90.51" y="166.02" font-size="7.50" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="81.51" y="149.89" width="18.00" height="2.00" fill="#343946" />
+  <text x="90.51" y="166.02" font-size="7.50" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="90.51" y="161.77">FILTER+</tspan>
     <tspan x="90.51" y="170.27">DRIVE</tspan>
   </text>
-  <rect x="46.36" y="190.17" width="68.00" height="38.36" fill="#0B0D12" />
-  <rect x="48.36" y="192.17" width="64.00" height="34.36" fill="#20242E" stroke="#3B4252" data-control="RESONATOR">
+  <rect x="48.36" y="192.17" width="64.00" height="34.36" fill="#23262D" stroke="#2F333D" data-control="RESONATOR">
     <title>RESONATOR</title>
   </rect>
-  <rect x="70.36" y="194.42" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="80.36" y="210.85" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="71.36" y="194.67" width="18.00" height="2.00" fill="#343946" />
+  <text x="80.36" y="210.85" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="80.36" y="210.85">RESONATOR</tspan>
   </text>
-  <rect x="51.51" y="235.14" width="78.00" height="38.26" fill="#0B0D12" />
-  <rect x="53.51" y="237.14" width="74.00" height="34.26" fill="#20242E" stroke="#3B4252" data-control="DELAY">
+  <rect x="53.51" y="237.14" width="74.00" height="34.26" fill="#23262D" stroke="#2F333D" data-control="DELAY">
     <title>DELAY</title>
   </rect>
-  <rect x="80.51" y="239.39" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="90.51" y="255.77" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="81.51" y="239.64" width="18.00" height="2.00" fill="#343946" />
+  <text x="90.51" y="255.77" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="90.51" y="255.77">DELAY</tspan>
   </text>
-  <rect x="312.49" y="145.39" width="78.00" height="38.26" fill="#0B0D12" />
-  <rect x="314.49" y="147.39" width="74.00" height="34.26" fill="#20242E" stroke="#3B4252" data-control="ISOLATOR">
+  <rect x="314.49" y="147.39" width="74.00" height="34.26" fill="#23262D" stroke="#2F333D" data-control="ISOLATOR">
     <title>ISOLATOR</title>
   </rect>
-  <rect x="341.49" y="149.64" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="351.49" y="166.02" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="342.49" y="149.89" width="18.00" height="2.00" fill="#343946" />
+  <text x="351.49" y="166.02" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="351.49" y="166.02">ISOLATOR</tspan>
   </text>
-  <rect x="327.64" y="190.17" width="68.00" height="38.36" fill="#0B0D12" />
-  <rect x="329.64" y="192.17" width="64.00" height="34.36" fill="#20242E" stroke="#3B4252" data-control="DJFX LOOPER">
+  <rect x="329.64" y="192.17" width="64.00" height="34.36" fill="#23262D" stroke="#2F333D" data-control="DJFX LOOPER">
     <title>DJFX LOOPER</title>
   </rect>
-  <rect x="351.64" y="194.42" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="361.64" y="210.85" font-size="7.50" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="352.64" y="194.67" width="18.00" height="2.00" fill="#343946" />
+  <text x="361.64" y="210.85" font-size="7.50" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="361.64" y="206.60">DJFX</tspan>
     <tspan x="361.64" y="215.10">LOOPER</tspan>
   </text>
-  <rect x="312.49" y="235.14" width="78.00" height="38.26" fill="#0B0D12" />
-  <rect x="314.49" y="237.14" width="74.00" height="34.26" fill="#20242E" stroke="#3B4252" data-control="MFX">
+  <rect x="314.49" y="237.14" width="74.00" height="34.26" fill="#23262D" stroke="#2F333D" data-control="MFX">
     <title>MFX</title>
   </rect>
-  <rect x="341.49" y="239.39" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="351.49" y="255.77" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="342.49" y="239.64" width="18.00" height="2.00" fill="#343946" />
+  <text x="351.49" y="255.77" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="351.49" y="255.77">MFX</tspan>
   </text>
-  <ellipse cx="386.22" cy="318.12" rx="22.44" ry="22.44" fill="#0B0D12" stroke="#2E3442" />
-  <ellipse cx="386.22" cy="318.12" rx="18.44" ry="18.44" fill="#20242E" stroke="#3B4252" data-control="VALUE">
+  <ellipse cx="386.22" cy="318.12" rx="21.44" ry="21.44" fill="#121418" stroke="#2A2E38" />
+  <ellipse cx="386.22" cy="318.12" rx="18.44" ry="18.44" fill="#23262D" stroke="#363B47" data-control="VALUE">
     <title>VALUE</title>
   </ellipse>
-  <line x1="386.22" y1="311.68" x2="386.22" y2="303.68" fill="none" stroke="#EEF2FA" />
-  <text x="386.22" y="290.68" font-size="6.50" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <line x1="386.22" y1="311.68" x2="386.22" y2="303.68" fill="none" stroke="#ECEFF4" />
+  <text x="386.22" y="290.68" font-size="6.50" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="386.22" y="290.68">PUSH ENTER</tspan>
   </text>
-  <text x="386.22" y="345.56" font-size="8.50" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <text x="386.22" y="345.56" font-size="8.50" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="386.22" y="345.56">VALUE</tspan>
   </text>
-  <rect x="33.51" y="307.63" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="35.51" y="309.63" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="PATTERN SELECT">
+  <rect x="35.51" y="309.63" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="PATTERN SELECT">
     <title>PATTERN SELECT</title>
   </rect>
-  <rect x="47.01" y="311.88" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="57.01" y="324.03" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="48.01" y="312.13" width="18.00" height="2.00" fill="#343946" />
+  <text x="57.01" y="324.03" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="57.01" y="320.53">PATTERN</tspan>
     <tspan x="57.01" y="327.53">SELECT</tspan>
   </text>
-  <text x="57.01" y="342.92" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="57.01" y="342.92" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="57.01" y="342.92">UNDO</tspan>
   </text>
-  <rect x="82.88" y="307.63" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="84.88" y="309.63" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="PATTERN EDIT">
+  <rect x="84.88" y="309.63" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="PATTERN EDIT">
     <title>PATTERN EDIT</title>
   </rect>
-  <rect x="96.38" y="311.88" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="106.38" y="324.03" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="97.38" y="312.13" width="18.00" height="2.00" fill="#343946" />
+  <text x="106.38" y="324.03" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="106.38" y="320.53">PATTERN</tspan>
     <tspan x="106.38" y="327.53">EDIT</tspan>
   </text>
-  <rect x="132.25" y="307.63" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="134.25" y="309.63" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="RECORD SETTING">
+  <rect x="134.25" y="309.63" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="RECORD SETTING">
     <title>RECORD SETTING</title>
   </rect>
-  <rect x="145.75" y="311.88" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="155.75" y="324.03" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="146.75" y="312.13" width="18.00" height="2.00" fill="#343946" />
+  <text x="155.75" y="324.03" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="155.75" y="320.53">RECORD</tspan>
     <tspan x="155.75" y="327.53">SETTING</tspan>
   </text>
-  <rect x="198.02" y="308.83" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="200.02" y="310.83" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="START/END">
+  <rect x="200.02" y="310.83" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="START/END">
     <title>START/END</title>
   </rect>
-  <rect x="211.52" y="313.08" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="221.52" y="324.39" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="212.52" y="313.33" width="18.00" height="2.00" fill="#343946" />
+  <text x="221.52" y="324.39" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.52" y="319.89">START/</tspan>
     <tspan x="221.52" y="328.89">END</tspan>
   </text>
-  <text x="221.52" y="342.45" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="221.52" y="342.45" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.52" y="342.45">CHOP</tspan>
   </text>
-  <rect x="247.82" y="308.83" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="249.82" y="310.83" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="PITCH/SPEED">
+  <rect x="249.82" y="310.83" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="PITCH/SPEED">
     <title>PITCH/SPEED</title>
   </rect>
-  <rect x="261.32" y="313.08" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="271.32" y="324.39" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="262.32" y="313.33" width="18.00" height="2.00" fill="#343946" />
+  <text x="271.32" y="324.39" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="271.32" y="319.89">PITCH/</tspan>
     <tspan x="271.32" y="328.89">SPEED</tspan>
   </text>
-  <text x="271.32" y="342.45" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="271.32" y="342.45" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="271.32" y="342.45">ENVELOPE</tspan>
   </text>
-  <rect x="297.62" y="308.83" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="299.62" y="310.83" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="MARK">
+  <rect x="299.62" y="310.83" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="MARK">
     <title>MARK</title>
   </rect>
-  <rect x="311.12" y="313.08" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="321.12" y="324.39" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="312.12" y="313.33" width="18.00" height="2.00" fill="#343946" />
+  <text x="321.12" y="324.39" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="321.12" y="324.39">MARK</tspan>
   </text>
-  <rect x="33.51" y="352.31" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="35.51" y="354.31" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="DEL">
+  <rect x="35.51" y="354.31" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="DEL">
     <title>DEL</title>
   </rect>
-  <rect x="47.01" y="356.56" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="57.01" y="368.71" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="48.01" y="356.81" width="18.00" height="2.00" fill="#343946" />
+  <text x="57.01" y="368.71" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="57.01" y="368.71">DEL</tspan>
   </text>
-  <rect x="82.88" y="352.31" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="84.88" y="354.31" width="43.00" height="25.79" fill="#4D2028" stroke="#3B4252" data-control="REC">
+  <rect x="84.88" y="354.31" width="43.00" height="25.79" fill="#431D22" stroke="#2F333D" data-control="REC">
     <title>REC</title>
   </rect>
-  <rect x="96.38" y="356.56" width="20.00" height="2.50" fill="#7C323B" />
-  <text x="106.38" y="368.71" font-size="8.00" fill="#FFDCE0" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="97.38" y="356.81" width="18.00" height="2.00" fill="#753139" />
+  <text x="106.38" y="368.71" font-size="8.00" fill="#F5B8C0" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="106.38" y="368.71">REC</tspan>
   </text>
-  <rect x="132.25" y="352.31" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="134.25" y="354.31" width="43.00" height="25.79" fill="#4D2028" stroke="#3B4252" data-control="RESAMPLE">
+  <rect x="134.25" y="354.31" width="43.00" height="25.79" fill="#431D22" stroke="#2F333D" data-control="RESAMPLE">
     <title>RESAMPLE</title>
   </rect>
-  <rect x="145.75" y="356.56" width="20.00" height="2.50" fill="#7C323B" />
-  <text x="155.75" y="368.71" font-size="6.00" fill="#FFDCE0" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="146.75" y="356.81" width="18.00" height="2.00" fill="#753139" />
+  <text x="155.75" y="368.71" font-size="6.00" fill="#F5B8C0" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="155.75" y="368.71">RESAMPLE</tspan>
   </text>
-  <rect x="187.33" y="351.40" width="33.00" height="29.76" fill="#0B0D12" />
-  <rect x="189.33" y="353.40" width="29.00" height="25.76" fill="#20242E" stroke="#3B4252" data-control="BPM SYNC">
+  <rect x="189.33" y="353.40" width="29.00" height="25.76" fill="#23262D" stroke="#2F333D" data-control="BPM SYNC">
     <title>BPM SYNC</title>
   </rect>
-  <rect x="194.33" y="355.65" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="203.83" y="367.78" font-size="5.50" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="194.83" y="355.90" width="18.00" height="2.00" fill="#343946" />
+  <text x="203.83" y="367.78" font-size="5.50" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="203.83" y="364.53">BPM</tspan>
     <tspan x="203.83" y="371.03">SYNC</tspan>
   </text>
-  <rect x="224.93" y="351.40" width="33.00" height="29.76" fill="#0B0D12" />
-  <rect x="226.93" y="353.40" width="29.00" height="25.76" fill="#20242E" stroke="#3B4252" data-control="GATE">
+  <rect x="226.93" y="353.40" width="29.00" height="25.76" fill="#23262D" stroke="#2F333D" data-control="GATE">
     <title>GATE</title>
   </rect>
-  <rect x="231.93" y="355.65" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="241.43" y="367.78" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="232.43" y="355.90" width="18.00" height="2.00" fill="#343946" />
+  <text x="241.43" y="367.78" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="241.43" y="367.78">GATE</tspan>
   </text>
-  <rect x="261.30" y="352.55" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="263.30" y="354.55" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="LOOP">
+  <rect x="263.30" y="354.55" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="LOOP">
     <title>LOOP</title>
   </rect>
-  <rect x="274.80" y="356.80" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="284.80" y="368.11" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="275.80" y="357.05" width="18.00" height="2.00" fill="#343946" />
+  <text x="284.80" y="368.11" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="284.80" y="368.11">LOOP</tspan>
   </text>
-  <text x="284.80" y="386.17" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="284.80" y="386.17" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="284.80" y="386.17">PING-PONG</tspan>
   </text>
-  <rect x="311.45" y="352.55" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="313.45" y="354.55" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="REVERSE">
+  <rect x="313.45" y="354.55" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="REVERSE">
     <title>REVERSE</title>
   </rect>
-  <rect x="324.95" y="356.80" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="334.95" y="368.11" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="325.95" y="357.05" width="18.00" height="2.00" fill="#343946" />
+  <text x="334.95" y="368.11" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="334.95" y="368.11">REVERSE</tspan>
   </text>
-  <rect x="361.61" y="352.55" width="47.00" height="28.12" fill="#0B0D12" />
-  <rect x="363.61" y="354.55" width="43.00" height="24.12" fill="#20242E" stroke="#3B4252" data-control="ROLL">
+  <rect x="363.61" y="354.55" width="43.00" height="24.12" fill="#23262D" stroke="#2F333D" data-control="ROLL">
     <title>ROLL</title>
   </rect>
-  <rect x="375.11" y="356.80" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="385.11" y="368.11" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="376.11" y="357.05" width="18.00" height="2.00" fill="#343946" />
+  <text x="385.11" y="368.11" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="385.11" y="368.11">ROLL</tspan>
   </text>
-  <text x="385.11" y="386.17" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="385.11" y="386.17" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="385.11" y="386.17">ROLL SET</tspan>
   </text>
-  <rect x="33.51" y="397.00" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="35.51" y="399.00" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="EXIT">
+  <rect x="35.51" y="399.00" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="EXIT">
     <title>EXIT</title>
   </rect>
-  <rect x="47.01" y="401.25" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="57.01" y="413.40" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="48.01" y="401.50" width="18.00" height="2.00" fill="#343946" />
+  <text x="57.01" y="413.40" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="57.01" y="413.40">EXIT</tspan>
   </text>
-  <text x="57.01" y="432.29" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="57.01" y="432.29" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="57.01" y="432.29">PATTERN STOP</tspan>
   </text>
-  <rect x="82.88" y="397.00" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="84.88" y="399.00" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="COPY">
+  <rect x="84.88" y="399.00" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="COPY">
     <title>COPY</title>
   </rect>
-  <rect x="96.38" y="401.25" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="106.38" y="413.40" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="97.38" y="401.50" width="18.00" height="2.00" fill="#343946" />
+  <text x="106.38" y="413.40" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="106.38" y="413.40">COPY</tspan>
   </text>
-  <rect x="132.25" y="397.00" width="47.00" height="29.79" fill="#0B0D12" />
-  <rect x="134.25" y="399.00" width="43.00" height="25.79" fill="#20242E" stroke="#3B4252" data-control="REMAIN">
+  <rect x="134.25" y="399.00" width="43.00" height="25.79" fill="#23262D" stroke="#2F333D" data-control="REMAIN">
     <title>REMAIN</title>
   </rect>
-  <rect x="145.75" y="401.25" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="155.75" y="413.40" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="146.75" y="401.50" width="18.00" height="2.00" fill="#343946" />
+  <text x="155.75" y="413.40" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="155.75" y="413.40">REMAIN</tspan>
   </text>
-  <text x="155.75" y="432.29" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="155.75" y="432.29" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="155.75" y="432.29">CURRENT PAD</tspan>
   </text>
-  <rect x="188.11" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="190.11" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="BANK A/F">
+  <rect x="190.11" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="BANK A/F">
     <title>BANK A/F</title>
   </rect>
-  <rect x="195.11" y="400.94" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="204.61" y="411.98" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="195.61" y="401.19" width="18.00" height="2.00" fill="#343946" />
+  <text x="204.61" y="411.98" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="204.61" y="411.98">A/F</tspan>
   </text>
-  <rect x="225.58" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="227.58" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="BANK B/G">
+  <rect x="227.58" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="BANK B/G">
     <title>BANK B/G</title>
   </rect>
-  <rect x="232.58" y="400.94" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="242.08" y="411.98" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="233.08" y="401.19" width="18.00" height="2.00" fill="#343946" />
+  <text x="242.08" y="411.98" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="242.08" y="411.98">B/G</tspan>
   </text>
-  <rect x="263.04" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="265.04" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="BANK C/H">
+  <rect x="265.04" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="BANK C/H">
     <title>BANK C/H</title>
   </rect>
-  <rect x="270.04" y="400.94" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="279.54" y="411.98" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="270.54" y="401.19" width="18.00" height="2.00" fill="#343946" />
+  <text x="279.54" y="411.98" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="279.54" y="411.98">C/H</tspan>
   </text>
-  <rect x="300.51" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="302.51" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="BANK D/I">
+  <rect x="302.51" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="BANK D/I">
     <title>BANK D/I</title>
   </rect>
-  <rect x="307.51" y="400.94" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="317.01" y="411.98" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="308.01" y="401.19" width="18.00" height="2.00" fill="#343946" />
+  <text x="317.01" y="411.98" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="317.01" y="411.98">D/I</tspan>
   </text>
-  <rect x="337.98" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="339.98" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="BANK E/J">
+  <rect x="339.98" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="BANK E/J">
     <title>BANK E/J</title>
   </rect>
-  <rect x="344.98" y="400.94" width="19.00" height="2.50" fill="#3A4252" />
-  <text x="354.48" y="411.98" font-size="6.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="345.48" y="401.19" width="18.00" height="2.00" fill="#343946" />
+  <text x="354.48" y="411.98" font-size="6.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="354.48" y="411.98">E/J</tspan>
   </text>
-  <rect x="375.46" y="396.69" width="33.00" height="27.58" fill="#0B0D12" />
-  <rect x="377.46" y="398.69" width="29.00" height="23.58" fill="#2D251C" stroke="#3B4252" data-control="SHIFT">
+  <rect x="377.46" y="398.69" width="29.00" height="23.58" fill="#29221A" stroke="#2F333D" data-control="SHIFT">
     <title>SHIFT</title>
   </rect>
-  <rect x="382.46" y="400.94" width="19.00" height="2.50" fill="#6E4C2E" />
-  <text x="391.96" y="411.98" font-size="5.50" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="382.96" y="401.19" width="18.00" height="2.00" fill="#63462C" />
+  <text x="391.96" y="411.98" font-size="5.50" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="391.96" y="411.98">SHIFT</tspan>
   </text>
-  <rect x="36.99" y="443.44" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="38.99" y="445.44" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD1">
+  <rect x="38.99" y="445.44" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD1">
     <title>PAD 1</title>
   </rect>
-  <rect x="42.99" y="449.44" width="49.83" height="39.90" fill="#20242E" />
-  <text x="67.91" y="469.39" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="41.99" y="448.44" width="51.83" height="41.90" fill="#23262D" />
+  <text x="67.91" y="469.39" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="469.39">1</tspan>
   </text>
-  <rect x="32.49" y="496.84" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="67.91" y="502.84" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="67.91" y="502.84" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="502.84">FIXED VELOCITY</tspan>
   </text>
-  <rect x="113.92" y="443.44" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="115.92" y="445.44" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD2">
+  <rect x="115.92" y="445.44" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD2">
     <title>PAD 2</title>
   </rect>
-  <rect x="119.92" y="449.44" width="49.83" height="39.90" fill="#20242E" />
-  <text x="144.83" y="469.39" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="118.92" y="448.44" width="51.83" height="41.90" fill="#23262D" />
+  <text x="144.83" y="469.39" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="469.39">2</tspan>
   </text>
-  <rect x="109.42" y="496.84" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="144.83" y="502.84" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="144.83" y="502.84" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="502.84">16 VELOCITY</tspan>
   </text>
-  <rect x="190.83" y="443.44" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="192.83" y="445.44" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD3">
+  <rect x="192.83" y="445.44" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD3">
     <title>PAD 3</title>
   </rect>
-  <rect x="196.83" y="449.44" width="49.83" height="39.90" fill="#20242E" />
-  <text x="221.74" y="469.39" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="195.83" y="448.44" width="51.83" height="41.90" fill="#23262D" />
+  <text x="221.74" y="469.39" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="469.39">3</tspan>
   </text>
-  <rect x="186.33" y="496.84" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="221.74" y="502.84" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="221.74" y="502.84" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="502.84">CUE</tspan>
   </text>
-  <rect x="267.75" y="443.44" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="269.75" y="445.44" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD4">
+  <rect x="269.75" y="445.44" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD4">
     <title>PAD 4</title>
   </rect>
-  <rect x="273.75" y="449.44" width="49.83" height="39.90" fill="#20242E" />
-  <text x="298.66" y="469.39" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="272.75" y="448.44" width="51.83" height="41.90" fill="#23262D" />
+  <text x="298.66" y="469.39" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="469.39">4</tspan>
   </text>
-  <rect x="263.25" y="496.84" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="298.66" y="502.84" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="298.66" y="502.84" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="502.84">CHROMATIC</tspan>
   </text>
-  <rect x="344.66" y="443.44" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="346.66" y="445.44" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="BUS FX">
+  <rect x="346.66" y="445.44" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="BUS FX">
     <title>BUS FX</title>
   </rect>
-  <rect x="365.58" y="447.69" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="375.58" y="470.89" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="366.58" y="447.94" width="18.00" height="2.00" fill="#343946" />
+  <text x="375.58" y="470.89" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="470.89">BUS FX</tspan>
   </text>
-  <rect x="340.16" y="496.84" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="375.58" y="502.84" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="375.58" y="502.84" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="502.84">MUTE BUS</tspan>
   </text>
-  <rect x="36.99" y="510.78" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="38.99" y="512.78" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD5">
+  <rect x="38.99" y="512.78" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD5">
     <title>PAD 5</title>
   </rect>
-  <rect x="42.99" y="516.78" width="49.83" height="39.90" fill="#20242E" />
-  <text x="67.91" y="536.73" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="41.99" y="515.78" width="51.83" height="41.90" fill="#23262D" />
+  <text x="67.91" y="536.73" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="536.73">5</tspan>
   </text>
-  <rect x="32.49" y="564.18" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="67.91" y="570.18" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="67.91" y="570.18" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="570.18">EXCHANGE</tspan>
   </text>
-  <rect x="113.92" y="510.78" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="115.92" y="512.78" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD6">
+  <rect x="115.92" y="512.78" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD6">
     <title>PAD 6</title>
   </rect>
-  <rect x="119.92" y="516.78" width="49.83" height="39.90" fill="#20242E" />
-  <text x="144.83" y="536.73" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="118.92" y="515.78" width="51.83" height="41.90" fill="#23262D" />
+  <text x="144.83" y="536.73" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="536.73">6</tspan>
   </text>
-  <rect x="109.42" y="564.18" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="144.83" y="570.18" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="144.83" y="570.18" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="570.18">INIT PARAM</tspan>
   </text>
-  <rect x="190.83" y="510.78" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="192.83" y="512.78" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD7">
+  <rect x="192.83" y="512.78" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD7">
     <title>PAD 7</title>
   </rect>
-  <rect x="196.83" y="516.78" width="49.83" height="39.90" fill="#20242E" />
-  <text x="221.74" y="536.73" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="195.83" y="515.78" width="51.83" height="41.90" fill="#23262D" />
+  <text x="221.74" y="536.73" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="536.73">7</tspan>
   </text>
-  <rect x="186.33" y="564.18" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="221.74" y="570.18" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="221.74" y="570.18" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="570.18">PAD LINK</tspan>
   </text>
-  <rect x="267.75" y="510.78" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="269.75" y="512.78" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD8">
+  <rect x="269.75" y="512.78" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD8">
     <title>PAD 8</title>
   </rect>
-  <rect x="273.75" y="516.78" width="49.83" height="39.90" fill="#20242E" />
-  <text x="298.66" y="536.73" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="272.75" y="515.78" width="51.83" height="41.90" fill="#23262D" />
+  <text x="298.66" y="536.73" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="536.73">8</tspan>
   </text>
-  <rect x="263.25" y="564.18" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="298.66" y="570.18" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="298.66" y="570.18" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="570.18">MUTE GROUPS</tspan>
   </text>
-  <rect x="344.66" y="510.78" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="346.66" y="512.78" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="HOLD">
+  <rect x="346.66" y="512.78" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="HOLD">
     <title>HOLD</title>
   </rect>
-  <rect x="365.58" y="515.03" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="375.58" y="538.23" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="366.58" y="515.28" width="18.00" height="2.00" fill="#343946" />
+  <text x="375.58" y="538.23" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="538.23">HOLD</tspan>
   </text>
-  <rect x="340.16" y="564.18" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="375.58" y="570.18" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="375.58" y="570.18" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="570.18">PAUSE</tspan>
   </text>
-  <rect x="36.99" y="578.11" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="38.99" y="580.11" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD9">
+  <rect x="38.99" y="580.11" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD9">
     <title>PAD 9</title>
   </rect>
-  <rect x="42.99" y="584.11" width="49.83" height="39.90" fill="#20242E" />
-  <text x="67.91" y="604.06" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="41.99" y="583.11" width="51.83" height="41.90" fill="#23262D" />
+  <text x="67.91" y="604.06" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="604.06">9</tspan>
   </text>
-  <rect x="32.49" y="631.51" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="67.91" y="637.51" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="67.91" y="637.51" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="637.51">METRONOME</tspan>
   </text>
-  <rect x="113.92" y="578.11" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="115.92" y="580.11" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD10">
+  <rect x="115.92" y="580.11" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD10">
     <title>PAD 10</title>
   </rect>
-  <rect x="119.92" y="584.11" width="49.83" height="39.90" fill="#20242E" />
-  <text x="144.83" y="604.06" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="118.92" y="583.11" width="51.83" height="41.90" fill="#23262D" />
+  <text x="144.83" y="604.06" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="604.06">10</tspan>
   </text>
-  <rect x="109.42" y="631.51" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="144.83" y="637.51" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="144.83" y="637.51" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="637.51">COUNT-IN</tspan>
   </text>
-  <rect x="190.83" y="578.11" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="192.83" y="580.11" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD11">
+  <rect x="192.83" y="580.11" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD11">
     <title>PAD 11</title>
   </rect>
-  <rect x="196.83" y="584.11" width="49.83" height="39.90" fill="#20242E" />
-  <text x="221.74" y="604.06" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="195.83" y="583.11" width="51.83" height="41.90" fill="#23262D" />
+  <text x="221.74" y="604.06" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="604.06">11</tspan>
   </text>
-  <rect x="186.33" y="631.51" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="221.74" y="637.51" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="221.74" y="637.51" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="637.51">TAP TEMPO</tspan>
   </text>
-  <rect x="267.75" y="578.11" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="269.75" y="580.11" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD12">
+  <rect x="269.75" y="580.11" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD12">
     <title>PAD 12</title>
   </rect>
-  <rect x="273.75" y="584.11" width="49.83" height="39.90" fill="#20242E" />
-  <text x="298.66" y="604.06" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="272.75" y="583.11" width="51.83" height="41.90" fill="#23262D" />
+  <text x="298.66" y="604.06" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="604.06">12</tspan>
   </text>
-  <rect x="263.25" y="631.51" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="298.66" y="637.51" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="298.66" y="637.51" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="637.51">GAIN</tspan>
   </text>
-  <rect x="344.66" y="578.11" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="346.66" y="580.11" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="EXT SOURCE">
+  <rect x="346.66" y="580.11" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="EXT SOURCE">
     <title>EXT SOURCE</title>
   </rect>
-  <rect x="365.58" y="582.36" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="375.58" y="605.56" font-size="7.50" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="366.58" y="582.61" width="18.00" height="2.00" fill="#343946" />
+  <text x="375.58" y="605.56" font-size="7.50" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="601.31">EXT</tspan>
     <tspan x="375.58" y="609.81">SOURCE</tspan>
   </text>
-  <rect x="340.16" y="631.51" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="375.58" y="637.51" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="375.58" y="637.51" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="637.51">INPUT SETTING</tspan>
   </text>
-  <rect x="36.99" y="645.45" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="38.99" y="647.45" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD13">
+  <rect x="38.99" y="647.45" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD13">
     <title>PAD 13</title>
   </rect>
-  <rect x="42.99" y="651.45" width="49.83" height="39.90" fill="#20242E" />
-  <text x="67.91" y="671.40" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="41.99" y="650.45" width="51.83" height="41.90" fill="#23262D" />
+  <text x="67.91" y="671.40" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="671.40">13</tspan>
   </text>
-  <rect x="32.49" y="698.85" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="67.91" y="704.85" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="67.91" y="704.85" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="67.91" y="704.85">UTILITY</tspan>
   </text>
-  <rect x="113.92" y="645.45" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="115.92" y="647.45" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD14">
+  <rect x="115.92" y="647.45" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD14">
     <title>PAD 14</title>
   </rect>
-  <rect x="119.92" y="651.45" width="49.83" height="39.90" fill="#20242E" />
-  <text x="144.83" y="671.40" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="118.92" y="650.45" width="51.83" height="41.90" fill="#23262D" />
+  <text x="144.83" y="671.40" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="671.40">14</tspan>
   </text>
-  <rect x="109.42" y="698.85" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="144.83" y="704.85" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="144.83" y="704.85" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="144.83" y="704.85">IMPORT/EXPORT</tspan>
   </text>
-  <rect x="190.83" y="645.45" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="192.83" y="647.45" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD15">
+  <rect x="192.83" y="647.45" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD15">
     <title>PAD 15</title>
   </rect>
-  <rect x="196.83" y="651.45" width="49.83" height="39.90" fill="#20242E" />
-  <text x="221.74" y="671.40" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="195.83" y="650.45" width="51.83" height="41.90" fill="#23262D" />
+  <text x="221.74" y="671.40" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="671.40">15</tspan>
   </text>
-  <rect x="186.33" y="698.85" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="221.74" y="704.85" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="221.74" y="704.85" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="221.74" y="704.85">PAD SETTING</tspan>
   </text>
-  <rect x="267.75" y="645.45" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="269.75" y="647.45" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="PAD16">
+  <rect x="269.75" y="647.45" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="PAD16">
     <title>PAD 16</title>
   </rect>
-  <rect x="273.75" y="651.45" width="49.83" height="39.90" fill="#20242E" />
-  <text x="298.66" y="671.40" font-size="16.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="272.75" y="650.45" width="51.83" height="41.90" fill="#23262D" />
+  <text x="298.66" y="671.40" font-size="16.00" fill="#ECEFF4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="671.40">16</tspan>
   </text>
-  <rect x="263.25" y="698.85" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="298.66" y="704.85" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="298.66" y="704.85" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="298.66" y="704.85">EFX SETTING</tspan>
   </text>
-  <rect x="344.66" y="645.45" width="61.83" height="51.90" fill="#0B0D12" />
-  <rect x="346.66" y="647.45" width="57.83" height="47.90" fill="#20242E" stroke="#3B4252" data-control="SUB PAD">
+  <rect x="346.66" y="647.45" width="57.83" height="47.90" fill="#23262D" stroke="#2F333D" data-control="SUB PAD">
     <title>SUB PAD</title>
   </rect>
-  <rect x="365.58" y="649.70" width="20.00" height="2.50" fill="#3A4252" />
-  <text x="375.58" y="672.90" font-size="8.00" fill="#E69B45" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
+  <rect x="366.58" y="649.95" width="18.00" height="2.00" fill="#343946" />
+  <text x="375.58" y="672.90" font-size="8.00" fill="#E59B43" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="600" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="672.90">SUB PAD</tspan>
   </text>
-  <rect x="340.16" y="698.85" width="70.83" height="12.00" fill="#171B22" stroke="#525C70" />
-  <text x="375.58" y="704.85" font-size="6.00" fill="#EEF2FA" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="375.58" y="704.85" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="375.58" y="704.85">PROJECT</tspan>
   </text>
-  <text x="106.38" y="300.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="106.38" y="300.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="106.38" y="300.00">PATTERN SEQUENCER</tspan>
   </text>
-  <text x="271.32" y="300.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="271.32" y="300.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="271.32" y="300.00">SAMPLE EDIT</tspan>
   </text>
-  <text x="131.06" y="344.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="131.06" y="344.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="131.06" y="344.00">SAMPLING</tspan>
   </text>
-  <text x="334.95" y="344.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="334.95" y="344.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="334.95" y="344.00">SAMPLE MODE</tspan>
   </text>
-  <text x="335.75" y="388.50" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="335.75" y="388.50" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="335.75" y="388.50">BANK</tspan>
   </text>
-  <text x="335.75" y="430.50" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="335.75" y="430.50" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="335.75" y="430.50">DJ MODE</tspan>
   </text>
-  <text x="106.37" y="438.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="106.37" y="438.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="106.37" y="438.00">CH1</tspan>
   </text>
-  <text x="260.20" y="438.00" font-size="6.00" fill="#A7B1C4" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
+  <text x="260.20" y="438.00" font-size="6.00" fill="#7E8594" font-family="SF Pro Text, Segoe UI, Noto Sans, system-ui, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="central">
     <tspan x="260.20" y="438.00">CH2</tspan>
   </text>
 </svg>

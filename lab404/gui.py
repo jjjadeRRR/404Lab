@@ -141,23 +141,25 @@ SUB_LABELS = {
     'PAD13': 'UTILITY', 'PAD14': 'IMPORT/EXPORT', 'PAD15': 'PAD SETTING', 'PAD16': 'EFX SETTING',
 }
 
-BG = '#0F1116'
-CASE = '#13161C'
-FACE = '#1F232C'
-WELL = '#0B0D12'
-CONTROL = '#20242E'
-EDGE = '#3B4252'
-LIGHT = '#EEF2FA'
-KEY_INK = '#E69B45'
-RED_CAP = '#4D2028'
-RED_TEXT = '#FFDCE0'
-AMBER_CAP = '#2D251C'
-MUTED_TEXT = '#94A0B5'
-SILK = '#A7B1C4'
-ACCENT = '#E8743B'
-BLACK = '#05070B'
-AMBER = '#FFCB73'
-BLUE = '#9AD8FF'
+BG = '#101114'
+CASE = '#14161A'
+FACE = '#1A1C21'
+WELL = '#121418'
+CONTROL = '#23262D'
+EDGE = '#2F333D'
+LIGHT = '#ECEFF4'
+KEY_INK = '#E59B43'
+RED_CAP = '#431D22'
+RED_TEXT = '#F5B8C0'
+AMBER_CAP = '#29221A'
+MUTED_TEXT = '#858B99'
+SILK = '#7E8594'
+ACCENT = '#E07234'
+BLACK = '#08090C'
+AMBER = '#F2BC68'
+BLUE = '#8BC8F5'
+SURFACE = '#16181D'
+BORDER = '#252830'
 
 
 def _ui_font(root=None):
@@ -370,25 +372,21 @@ def _key_colors(name):
 
 def _panel_shapes():
     """Shared vector primitives for the live Canvas and the neutral SVG."""
-    yield '', 'body', 'rect', (0, 0, PANEL_WIDTH, PANEL_HEIGHT), CASE, EDGE, ''
-    yield '', 'face', 'rect', (12, 12, PANEL_WIDTH - 12, PANEL_HEIGHT - 10), FACE, '#323846', ''
-    yield '', 'accent', 'line', (28, 22, PANEL_WIDTH - 28, 22), ACCENT, '', ''
-    for sx, sy in ((22, 22), (PANEL_WIDTH - 22, 22), (22, PANEL_HEIGHT - 20), (PANEL_WIDTH - 22, PANEL_HEIGHT - 20)):
-        yield '', 'screw', 'oval', (sx - 3.5, sy - 3.5, sx + 3.5, sy + 3.5), '#2C323F', '#4E576B', ''
-    # Recessed display & FX cluster backdrop
-    yield '', 'fx_backdrop', 'oval', (133, 126, 305, 298), '#141820', '#2E3544', ''
-    yield '', 'divider', 'line', (28, FX_TOP, PANEL_WIDTH - 28, FX_TOP), '#2D3340', '', ''
+    yield '', 'body', 'rect', (0, 0, PANEL_WIDTH, PANEL_HEIGHT), CASE, BORDER, ''
+    yield '', 'face', 'rect', (10, 10, PANEL_WIDTH - 10, PANEL_HEIGHT - 10), FACE, '#282B33', ''
+    yield '', 'accent', 'line', (24, 20, PANEL_WIDTH - 24, 20), ACCENT, '', ''
+    yield '', 'divider', 'line', (24, FX_TOP, PANEL_WIDTH - 24, FX_TOP), '#262932', '', ''
     for name, (kind, x, y, w, h) in PANEL_LAYOUT.items():
         if kind == 'oled':
-            yield name, 'bezel', 'rect', _box(x, y, w + 16, h + 16), WELL, '#384052', ''
-            yield name, 'cap', 'rect', _box(x, y, w, h), BLACK, '#2A3140', ''
+            yield name, 'bezel', 'rect', _box(x, y, w + 16, h + 16), WELL, '#2C303A', ''
+            yield name, 'cap', 'rect', _box(x, y, w, h), BLACK, '#22262E', ''
             continue
         if kind in ('knob', 'value'):
             if kind == 'knob':
                 for coords in _knob_ticks(x, y, w):
-                    yield '', 'tick', 'line', coords, '#555F75', '', ''
-            yield name, 'rim', 'oval', _box(x, y, w + 8, h + 8), WELL, '#2E3442', ''
-            yield name, 'cap', 'oval', _box(x, y, w, h), CONTROL, EDGE, ''
+                    yield '', 'tick', 'line', coords, '#3C414F', '', ''
+            yield name, 'rim', 'oval', _box(x, y, w + 6, h + 6), WELL, '#2A2E38', ''
+            yield name, 'cap', 'oval', _box(x, y, w, h), CONTROL, '#363B47', ''
             angle = math.radians(135) if name == 'VOLUME' else 0
             yield name, 'marker', 'line', _knob_marker(x, y, w, angle), LIGHT, '', ''
             if name == 'VALUE':
@@ -403,19 +401,17 @@ def _panel_shapes():
             elif name in SUB_LABELS:
                 yield '', 'sub', 'text', (x, y + h/2 + 12, 7), SILK, '', SUB_LABELS[name]
             continue
-        yield '', 'well', 'rect', _box(x, y, w + 4, h + 4), WELL, '', ''
         if kind == 'pad':
             yield name, 'cap', 'rect', _box(x, y, w, h), CONTROL, EDGE, ''
-            yield name, 'light', 'rect', _box(x, y, w - 8, h - 8), CONTROL, '', ''
+            yield name, 'light', 'rect', _box(x, y, w - 6, h - 6), CONTROL, '', ''
             yield name, 'label', 'text', (x, y, 16), LIGHT, '', name[3:]
             if name in SUB_LABELS:
-                yield '', 'pill', 'rect', _box(x, y + h/2 + 9.5, w + 13, 12), '#171B22', '#525C70', ''
-                yield '', 'sub', 'text', (x, y + h/2 + 9.5, 6), LIGHT, '', SUB_LABELS[name]
+                yield '', 'sub', 'text', (x, y + h/2 + 9.5, 6), SILK, '', SUB_LABELS[name]
         else:
             cap_fill, ink = _key_colors(name)
             yield name, 'cap', 'rect', _box(x, y, w, h), cap_fill, EDGE, ''
-            led_color = '#6E4C2E' if name == 'SHIFT' else '#7C323B' if name in ('REC', 'RESAMPLE') else '#3A4252'
-            yield name, 'light', 'rect', _box(x, y - h/2 + 3.5, min(w - 10, 20), 2.5), led_color, '', ''
+            led_color = '#63462C' if name == 'SHIFT' else '#753139' if name in ('REC', 'RESAMPLE') else '#343946'
+            yield name, 'light', 'rect', _box(x, y - h/2 + 3.5, min(w - 10, 18), 2), led_color, '', ''
             size = (5.5 if name in ('BPM SYNC', 'SHIFT') else
                     6 if name in ('PATTERN SELECT', 'PATTERN EDIT', 'RECORD SETTING',
                                   'RESAMPLE', 'RESONATOR', 'REVERSE',
@@ -423,11 +419,8 @@ def _panel_shapes():
                     7.5 if name in ('FILTER+DRIVE', 'DJFX LOOPER', 'EXT SOURCE') else 8)
             yield name, 'label', 'text', (x, y + 1.5, size), ink, '', _key_label(name)
             if name in SUB_LABELS:
-                if name in ('BUS FX', 'HOLD', 'EXT SOURCE', 'SUB PAD'):
-                    yield '', 'pill', 'rect', _box(x, y + h/2 + 9.5, w + 13, 12), '#171B22', '#525C70', ''
-                    yield '', 'sub', 'text', (x, y + h/2 + 9.5, 6), LIGHT, '', SUB_LABELS[name]
-                else:
-                    yield '', 'sub', 'text', (x, y + h/2 + 7.5, 6), SILK, '', SUB_LABELS[name]
+                offset = 9.5 if name in ('BUS FX', 'HOLD', 'EXT SOURCE', 'SUB PAD') else 7.5
+                yield '', 'sub', 'text', (x, y + h/2 + offset, 6), SILK, '', SUB_LABELS[name]
     # Group silkscreen headers and brackets matching the SP-404MKII faceplate
     yield '', 'sub', 'text', (106.38, 300, 6), SILK, '', 'PATTERN SEQUENCER'
     yield '', 'sub', 'text', (271.32, 300, 6), SILK, '', 'SAMPLE EDIT'
@@ -640,30 +633,35 @@ class PreviewWindow:
         root.grid_rowconfigure(2, weight=1)
         style = ttk.Style(root)
         style.theme_use('clam')
-        style.configure('Preview.TButton', background=CONTROL, foreground=LIGHT, bordercolor=EDGE,
-                        lightcolor=CONTROL, darkcolor=CONTROL, focuscolor=BLUE,
-                        font=(self.font_family, 9), padding=(10, 5))
-        style.map('Preview.TButton', background=[('pressed', '#343C4A'), ('active', '#2D3544')],
-                  foreground=[('disabled', '#748093')])
-        style.configure('Primary.Preview.TButton', font=(self.font_family, 9, 'bold'), padding=(12, 7))
+        style.configure('Preview.TButton', background=CONTROL, foreground=LIGHT, bordercolor=BORDER,
+                        lightcolor=CONTROL, darkcolor=CONTROL, focuscolor=BORDER, relief='flat',
+                        borderwidth=1, font=(self.font_family, 9), padding=(10, 6))
+        style.map('Preview.TButton', background=[('pressed', '#30343E'), ('active', '#2A2E38')],
+                  foreground=[('disabled', '#5E6472')])
+        style.configure('Primary.Preview.TButton', font=(self.font_family, 9, 'bold'), padding=(12, 8))
+        style.configure('Accent.Preview.TButton', background=ACCENT, foreground='#111214',
+                        bordercolor=ACCENT, lightcolor=ACCENT, darkcolor=ACCENT, focuscolor=ACCENT,
+                        relief='flat', borderwidth=1, font=(self.font_family, 9, 'bold'), padding=(12, 8))
+        style.map('Accent.Preview.TButton', background=[('pressed', '#C45E26'), ('active', '#EB8145')],
+                  foreground=[('disabled', '#6B4834')])
 
-        display_outer = tk.Frame(root, background='#262C39', padx=1, pady=1)
-        display_outer.grid(row=0, column=1, padx=16, pady=(12, 6))
-        display = tk.Frame(display_outer, background='#0B0D12', padx=6, pady=6)
+        display_outer = tk.Frame(root, background=BORDER, padx=1, pady=1)
+        display_outer.grid(row=0, column=1, padx=16, pady=(12, 8))
+        display = tk.Frame(display_outer, background=WELL, padx=8, pady=8)
         display.pack()
         self.display = tk.Label(display, background=BLACK, borderwidth=0, padx=0, pady=0, highlightthickness=0)
         self.display.pack()
 
-        status = tk.Frame(root, background='#161A22', highlightbackground='#262C39',
-                          highlightthickness=1, padx=12, pady=8)
-        status.grid(row=1, column=1, sticky='ew', padx=16, pady=(2, 8))
+        status = tk.Frame(root, background=SURFACE, highlightbackground=BORDER,
+                          highlightthickness=1, padx=14, pady=10)
+        status.grid(row=1, column=1, sticky='ew', padx=16, pady=(0, 10))
         status.grid_columnconfigure(0, weight=1, uniform='status')
         status.grid_columnconfigure(1, weight=1, uniform='status')
-        self.pressed = self._label(status, '', background='#161A22', foreground=BLUE, wraplength=240)
+        self.pressed = self._label(status, '', background=SURFACE, foreground=BLUE, wraplength=240)
         self.pressed.grid(row=0, column=0, sticky='ew')
-        self.latched = self._label(status, '', background='#161A22', foreground=AMBER, wraplength=240)
+        self.latched = self._label(status, '', background=SURFACE, foreground=AMBER, wraplength=240)
         self.latched.grid(row=1, column=0, sticky='ew', pady=(2, 0))
-        self.status = self._label(status, self.firmware, background='#161A22', foreground=LIGHT,
+        self.status = self._label(status, self.firmware, background=SURFACE, foreground=LIGHT,
                                   font=(self.font_family, 9, 'bold'),
                                   justify='right', anchor='e', wraplength=240)
         self.status.grid(row=0, column=1, rowspan=2, sticky='ew')
@@ -674,14 +672,15 @@ class PreviewWindow:
         self._draw_panel()
 
         footer = tk.Frame(root, background=BG)
-        footer.grid(row=3, column=1, sticky='ew', padx=16, pady=(8, 10))
+        footer.grid(row=2, column=1, sticky='new', padx=16, pady=(0, 10))
         primary = tk.Frame(footer, background=BG)
         primary.pack(fill='x')
-        specifications = (('Restart', self._restart), ('Import Project', self._import), ('Load APP1', self._load))
+        specifications = (('Load APP1', self._load), ('Import Project', self._import), ('Restart', self._restart))
         for i, (label, command) in enumerate(specifications):
             primary.grid_columnconfigure(i, weight=1, uniform='primary')
-            btn = ttk.Button(primary, text=label, command=command, style='Primary.Preview.TButton')
-            btn.grid(row=0, column=i, sticky='ew', padx=(0 if i == 0 else 4, 0))
+            btn_style = 'Accent.Preview.TButton' if label == 'Load APP1' else 'Primary.Preview.TButton'
+            btn = ttk.Button(primary, text=label, command=command, style=btn_style)
+            btn.grid(row=0, column=i, sticky='ew', padx=(0 if i == 0 else 6, 0))
             if label == 'Restart':
                 self.restart = btn
                 btn.state(['disabled'])
@@ -690,20 +689,39 @@ class PreviewWindow:
             else:
                 self.load_button = btn
         secondary = tk.Frame(footer, background=BG)
-        secondary.pack(fill='x', pady=(5, 0))
+        secondary.pack(fill='x', pady=(6, 0))
         for i, (label, command) in enumerate((
                 ('Latch: Off', self._cycle), ('Release All', self.controls.release_all),
                 (self._audio_label(), self._toggle_audio), ('? Keys', self._show_keys),
                 ('Diagnostics', self._diagnostics))):
             secondary.grid_columnconfigure(i, weight=1)
             btn = ttk.Button(secondary, text=label, command=command, style='Preview.TButton')
-            btn.grid(row=0, column=i, sticky='ew', padx=(0 if i == 0 else 4, 0))
+            btn.grid(row=0, column=i, sticky='ew', padx=(0 if i == 0 else 6, 0))
             if i == 0:
                 self.latch_button = btn
             elif i == 2:
                 self.audio_button = btn
-        self.notice_label = self._label(status, self.notice, background='#161A22', wraplength=490)
-        self.notice_label.grid(row=2, column=0, columnspan=2, sticky='ew', pady=(4, 0))
+
+        hints = tk.Frame(root, background=CASE, highlightbackground=BORDER,
+                         highlightthickness=1, padx=14, pady=10)
+        hints.grid(row=3, column=1, sticky='sew', padx=16, pady=(0, 12))
+        hints.grid_columnconfigure(1, weight=1)
+        self._label(hints, 'SHORTCUTS', background=CASE, foreground=SILK,
+                    font=(self.font_family, 8, 'bold')).grid(row=0, column=0, columnspan=2, sticky='w', pady=(0, 6))
+        for row_idx, (keys_txt, desc_txt) in enumerate((
+                ('1–4  Q–R  A–F  Z–V', 'Pads 1–16'),
+                ('5–9', 'Banks A/F – E/J'),
+                ('Arrows  /  [ ]', 'Turn VALUE encoder'),
+                ('Enter  ·  Esc  ·  Space', 'VALUE  ·  EXIT  ·  SUB PAD'),
+                ('Shift  ·  Tab  ·  K  ·  I', 'SHIFT  ·  REMAIN  ·  MARK  ·  DEL'),
+                ('Drag / Wheel  ·  Right-click', 'Knobs  ·  Latch any key')), 1):
+            self._label(hints, keys_txt, background=CASE, foreground=LIGHT,
+                        font=(self.font_family, 8, 'bold')).grid(row=row_idx, column=0, sticky='w', padx=(0, 16), pady=1)
+            self._label(hints, desc_txt, background=CASE, foreground=MUTED_TEXT,
+                        font=(self.font_family, 8)).grid(row=row_idx, column=1, sticky='e', pady=1)
+
+        self.notice_label = self._label(status, self.notice, background=SURFACE, wraplength=490)
+        self.notice_label.grid(row=2, column=0, columnspan=2, sticky='ew', pady=(6, 0))
 
     def _label(self, parent, text, **options):
         style = dict(background=BG, foreground=MUTED_TEXT, font=(self.font_family, 9), anchor='w', justify='left')
