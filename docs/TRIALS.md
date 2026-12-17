@@ -27,3 +27,9 @@ python -m lab404 crash --pc 81000018 --lr 81000041 --cfsr 00008200 --bfar 000000
 ```
 
 These are illustrative hex words. Copy the last line as `--bfar`, `--mmfar` or `--hfsr` according to its label. Address registers are only interpreted if their validity bit is set. The optional manifest must come from the exact build; check the candidate hash independently. The nearest preceding symbol in the same payload or flash range can be data, not a function. LR can be a return address or an exception-return token. An imprecise fault may have originated before PC. No device or emulator is needed for this command.
+
+## Live preview
+
+In `lab404 gui`, load an APP1 and open **Diagnostics**. The chart keeps the last 120 heap snapshots (about one per second) on a scale from zero to the whole pool. The L/R bars show peak PCM levels before local volume or mute. Silence means frames arrived with zero samples; No stream means no complete frame arrived in that window.
+
+Release all controls, click **Record**, use the panel or keyboard, then **Stop**. Choose 1–100 repeats and click **Replay ×**. Replay sends the same button edges, VALUE turns and CTRL positions to the running machine, including the pauses before and after the actions. Timing depends on GUI scheduling. Leave the controls alone during replay and end the sequence where the next loop should begin. Stop releases replay contacts. Replay does not check the screen, reset firmware state or confirm an import. Recordings are in memory only (up to 10,000 input events); closing Diagnostics or restarting clears them.

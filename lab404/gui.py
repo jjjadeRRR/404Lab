@@ -613,6 +613,7 @@ class PreviewWindow:
         self.key_timer = None
         self.hold_timer = None
         self.help = None
+        self.diagnostics = None
         self.palette = {}
         self.controls = ControlState(self._contact)
         self.windowing = root.tk.call('tk', 'windowingsystem')
@@ -692,7 +693,8 @@ class PreviewWindow:
         secondary.pack(fill='x', pady=(5, 0))
         for i, (label, command) in enumerate((
                 ('Latch: Off', self._cycle), ('Release All', self.controls.release_all),
-                (self._audio_label(), self._toggle_audio), ('? Keys', self._show_keys))):
+                (self._audio_label(), self._toggle_audio), ('? Keys', self._show_keys),
+                ('Diagnostics', self._diagnostics))):
             secondary.grid_columnconfigure(i, weight=1)
             btn = ttk.Button(secondary, text=label, command=command, style='Preview.TButton')
             btn.grid(row=0, column=i, sticky='ew', padx=(0 if i == 0 else 4, 0))
@@ -873,10 +875,24 @@ class PreviewWindow:
             self._set_knob(name, self._knob_value(name)+direction*(2 if name == 'VOLUME' else 64))
         return 'break'
 
+    def _diagnostics(self):
+        if self.diagnostics:
+            self.diagnostics.window.lift()
+        elif self.unit and not self.unit.disconnected.is_set():
+            from .live import Diagnostics
+            self.diagnostics = Diagnostics(self)
+        else:
+            self.notice = 'Load APP1 before opening Diagnostics.'
+
+    def _record(self, name, value):
+        if self.diagnostics:
+            self.diagnostics.tape.note(time.monotonic(), name, value)
+
     def _contact(self, name, down):
         if self.unit and not self.unit.disconnected.is_set():
             try:
                 (self.unit.hold if down else self.unit.release)(name)
+                self._record(name, down)
             except OSError:
                 self.notice = 'Connection to DM-404 lost. Click Restart to try again.'
 
@@ -886,6 +902,7 @@ class PreviewWindow:
         if self.unit and not self.unit.disconnected.is_set():
             try:
                 self.unit.turn(step, settle=0)
+                self._record('VALUE turn', step)
             except OSError:
                 self.notice = 'Connection to DM-404 lost. Click Restart to try again.'
 
@@ -903,6 +920,7 @@ class PreviewWindow:
             if self.unit and not self.unit.disconnected.is_set():
                 try:
                     self.unit.set_knob(name, value)
+                    self._record(name, value)
                 except OSError:
                     self.notice = 'Connection to DM-404 lost. Click Restart to try again.'
         self._draw_knob(name)
@@ -1033,6 +1051,8 @@ class PreviewWindow:
                 break
 
     def _stop_unit(self):
+        if self.diagnostics:
+            self.diagnostics.close()
         unit, self.unit = self.unit, None
         self.mouse = self.drag = None
         self.controls.reset()
@@ -1120,6 +1140,8 @@ class PreviewWindow:
         if self.job and self.job[0].done():
             self._complete_boot()
         now = time.monotonic()
+        if self.diagnostics:
+            self.diagnostics.tick(now)
         frame, leds = self.unit.panel_snapshot(now) if self.unit else (bytes(FRAME_BYTES), {})
         if self.unit and self.unit.disconnected.is_set() and not self.job:
             self.notice = 'DM-404 stopped. Click Restart to try again.'
