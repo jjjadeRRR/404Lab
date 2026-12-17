@@ -32,4 +32,16 @@ These are illustrative hex words. Copy the last line as `--bfar`, `--mmfar` or `
 
 In `lab404 gui`, load an APP1 and open **Diagnostics**. The chart keeps the last 120 heap snapshots (about one per second) on a scale from zero to the whole pool. The L/R bars show peak PCM levels before local volume or mute. Silence means frames arrived with zero samples; No stream means no complete frame arrived in that window.
 
-Release all controls, click **Record**, use the panel or keyboard, then **Stop**. Choose 1–100 repeats and click **Replay ×**. Replay sends the same button edges, VALUE turns and CTRL positions to the running machine, including the pauses before and after the actions. Timing depends on GUI scheduling. Leave the controls alone during replay and end the sequence where the next loop should begin. Stop releases replay contacts. Replay does not check the screen, reset firmware state or confirm an import. Recordings are in memory only (up to 10,000 input events); closing Diagnostics or restarting clears them.
+Release all controls, click **Record**, use the panel or keyboard, then **Stop**. Choose 1–100 repeats and click **Replay ×**. Replay sends the same button edges, VALUE turns and CTRL positions to the running machine, including the pauses before and after the actions. Timing depends on GUI scheduling. Leave the controls alone during replay and end the sequence where the next loop should begin. Stop releases replay contacts.
+
+### Saved scenarios and Smart Replay
+
+1. During **Record**, release all controls and click **Mark screen** on a stable display before an important action. Repeat as needed. Only the SHA-256 of the frame is stored. Avoid blinking cursors, counters or animated screens: the entire frame must match.
+2. **Stop** and **Save JSON** to a new file. **Load JSON** restores a recording without running it. Version 1 stores duration in seconds and ordered `[seconds, name, value]` events. Up to 10,000 recorded events plus final releases; 2 MB input limit. Unsaved recordings disappear on close or restart. Only replay trusted scenarios: they operate the running firmware.
+3. **Replay ×** pauses at each mark until the displayed frame matches, for up to 10 seconds. Later actions keep their relative delays. Without marks playback is timed only. No firmware reset or implicit import verification takes place.
+
+### Automatic failure reports
+
+With Diagnostics open, a disconnect saves a local JSON report. During replay, a missed screen or five seconds without new PCM frames also stops the sequence and saves a report. A flowing silent stream does not trigger this watchdog. Short runs can end before a stall is detected. A timeout is not proof of a firmware crash.
+
+Reports are in `failures/` beside the GUI session file (`$XDG_STATE_HOME/404lab` or `~/.local/state/404lab` on Linux). They include image and screen hashes, the event position, recent controls, heap history, audio counters and last peaks. CPU registers are requested in the background when the monitor is available and may reflect a later instant. Keep reports private. No firmware, screenshots or audio samples are saved.

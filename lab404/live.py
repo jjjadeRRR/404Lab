@@ -1,17 +1,119 @@
 """Optional live diagnostics for the Tk preview. No toolkit or display needed at import."""
+import hashlib
+import json
+import math
+import re
 import time
 from collections import deque
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
+from .emulator import KNOBS, control_route
 from .trials import Meter
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _seconds(n):
+    return type(n) in (int, float) and 0 <= n <= 86400 and math.isfinite(n)
+
+
+def decode(data):
+    if not isinstance(data, dict) or data.get('version') != 1 or not _seconds(data.get('duration')):
+        raise ValueError('Invalid scenario header')
+    duration, events = data['duration'], data.get('events')
+    if not duration or not isinstance(events, list) or not 1 <= len(events) <= 10100:
+        raise ValueError('Invalid scenario length')
+    held, previous = set(), 0
+    for event in events:
+        if not isinstance(event, list) or len(event) != 3:
+            raise ValueError('Invalid event')
+        delay, name, value = event
+        if not _seconds(delay) or not previous <= delay <= duration or not isinstance(name, str):
+            raise ValueError('Invalid event time or name')
+        previous = delay
+        if name == 'screen':
+            valid = not held and isinstance(value, str) and re.fullmatch('[a-f0-9]{64}', value)
+        elif name == 'VALUE turn':
+            valid = type(value) is int and -128 <= value <= 127
+        elif name in KNOBS:
+            valid = type(value) is int and 0 <= value <= 4095
+        else:
+            valid = (control_route(name) in ('pad', 'shift', 'key') and isinstance(value, bool)
+                     and (name in held) != value)
+            if valid:
+                held.symmetric_difference_update([name])
+        if not valid:
+            raise ValueError('Invalid control or unbalanced contact')
+    if held:
+        raise ValueError('Missing release')
+    return duration, list(map(tuple, events))
+
+
+def _registers(unit, path, report):
+    try:
+        report['registers'] = unit._monitor('info registers')
+    except (OSError, RuntimeError) as error:
+        report['monitor_error'] = str(error)
+    with NamedTemporaryFile('w', dir=path.parent, delete=False, encoding='utf-8') as f:
+        json.dump(report, f, indent=2)
+    Path(f.name).replace(path)
+
+
+def capture(folder, unit, tape, reason, history, peak, worker=None):
+    # Persist the last known state even if the monitor is gone or its worker is busy.
+    index = getattr(tape, 'index', 0)
+    report = dict(reason=reason, timestamp=time.time(), image_sha256=digest(unit.image),
+                  screen_sha256=digest(unit.frame), iteration=getattr(tape, 'loop', 0),
+                  event=index+1, recent=tape.events[max(0, index-8):index+1], heap=list(history),
+                  peak=peak, frames=unit.frames, audio_frames=unit.audio_frames,
+                  nonzero_audio_packets=unit.nonzero_audio_packets)
+    folder.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile('w', prefix='failure-', suffix='.json', dir=folder, delete=False, encoding='utf-8') as f:
+        json.dump(report, f, indent=2)
+    path = Path(f.name)
+    if worker:
+        worker.submit(_registers, unit, path, report)
+    else:
+        _registers(unit, path, report)
+    return path
 
 
 class Tape:
     """Record firmware input edges, including quiet time at each end of the loop."""
     def __init__(self, send):
         self.send = send
+        self.waiting = None
         self.events = []
         self.held = {}
         self.recording = self.playing = False
+
+    def checkpoint(self, now, frame):
+        if not self.recording or self.held:
+            raise ValueError('Record with all controls released to mark a screen.')
+        self.note(now, 'screen', digest(frame))
+
+    def load(self, path):
+        with Path(path).open('rb') as f:
+            raw = f.read(2_000_001)
+        if len(raw) > 2_000_000:
+            raise ValueError('Scenario exceeds 2 MB')
+        try:
+            duration, events = decode(json.loads(raw))
+        except RecursionError as exc:
+            raise ValueError('Scenario too deeply nested') from exc
+        self.stop(time.monotonic())
+        self.duration, self.events = duration, events
+
+    def save(self, path):
+        if not self.events or self.recording:
+            raise ValueError('Stop recording a nonempty scenario first.')
+        data = dict(version=1, duration=self.duration, events=list(map(list, self.events)))
+        decode(data)
+        with Path(path).open('x', encoding='utf-8') as f:
+            json.dump(data, f, indent=2)
 
     def record(self, now):
         self.stop(now)
@@ -40,6 +142,7 @@ class Tape:
         elif self.playing:
             for name in reversed(self.held):
                 self.send(name, False)
+        self.waiting = None
         self.held.clear()
         self.recording = self.playing = False
 
@@ -51,14 +154,25 @@ class Tape:
         self.index, self.loop = 0, 1
         self.playing = True
 
-    def tick(self, now):
+    def tick(self, now, frame=None):
         while self.playing:
             if self.index < len(self.events):
                 delay, name, value = self.events[self.index]
                 if now < self.start + delay:
                     return
-                self._track(name, value)
-                self.send(name, value)
+                if name == 'screen':
+                    if self.waiting is None:
+                        self.waiting = now
+                    if now-self.waiting >= 10:
+                        self.stop(now)
+                        raise TimeoutError('Screen timeout')
+                    if frame is None or digest(frame) != value:
+                        return
+                    self.start = now-delay  # preserve later gaps, never catch up in a burst
+                    self.waiting = None
+                else:
+                    self._track(name, value)
+                    self.send(name, value)
                 self.index += 1
             elif now < self.start + self.duration:
                 return
@@ -78,6 +192,9 @@ class Diagnostics:
         self.pending = None
         self.next_heap = self.next_audio = 0
         self.tape = Tape(self._send)
+        self.peak = [0, 0]
+        self.last_pcm = time.monotonic()
+        self.frames = self.unit.audio_frames
         tk, ttk = preview.tk, preview.ttk
         win = self.window = tk.Toplevel(preview.root, bg='#161a22', padx=16, pady=14)
         win.title('404Lab — Diagnostics')
@@ -96,9 +213,51 @@ class Diagnostics:
         for label, command in [('Record', self.record), ('Stop', self.stop), ('Replay ×', self.play)]:
             ttk.Button(row, text=label, command=command, style='Preview.TButton').pack(side='left', padx=3)
         ttk.Spinbox(row, from_=1, to=100, textvariable=self.repeat, width=5).pack(side='left', padx=6)
+        tools = tk.Frame(win, bg='#161a22')
+        tools.pack(fill='x', pady=(8, 0))
+        for label, command in [('Mark screen', self.mark), ('Save JSON', lambda: self.file(True)),
+                               ('Load JSON', lambda: self.file(False))]:
+            ttk.Button(tools, text=label, command=command, style='Preview.TButton').pack(side='left', padx=3)
         self.status = preview._label(win, 'Record panel actions, then stop and replay.', background='#161a22')
+        self.status.configure(wraplength=490)
         self.status.pack(anchor='w', pady=(10, 0))
         self._meter()
+
+    def file(self, save):
+        self.stop()
+        dialog = self.preview.dialog
+        choose = dialog.asksaveasfilename if save else dialog.askopenfilename
+        path = choose(parent=self.window, defaultextension='.json', filetypes=[('Scenario', '*.json')])
+        if not path or self.preview.diagnostics is not self:
+            return
+        try:
+            if save:
+                self.tape.save(path)
+            else:
+                self.tape.load(path)
+            self.status.configure(text=f'{"Saved" if save else "Loaded"} · {len(self.tape.events)} events')
+        except FileExistsError:
+            self.status.configure(text='Choose a new file name; existing files are protected.')
+        except (ValueError, OSError) as exc:
+            self.status.configure(text=str(exc)[:120])
+
+    def mark(self):
+        try:
+            self.tape.checkpoint(time.monotonic(), self.unit.frame)
+        except ValueError as exc:
+            self.status.configure(text=str(exc))
+
+    def fail(self, reason):
+        from .gui import _session_path
+        folder = (self.preview.state_path or _session_path()).parent/'failures'
+        self.stop()
+        try:
+            path = capture(folder, self.unit, self.tape, reason, self.history, self.peak, self.preview.worker)
+            message = f'{reason} · {path}'
+        except OSError as exc:
+            message = f'{reason} · Report failed: {exc}'
+        self.status.configure(text=message)
+        self.preview.notice = message
 
     def _send(self, name, value):
         ui = self.preview
@@ -127,7 +286,8 @@ class Diagnostics:
             self.status.configure(text='Release all controls before replay.')
             return
         try:
-            self.tape.play(time.monotonic(), int(self.repeat.get()))
+            self.last_pcm = time.monotonic()
+            self.tape.play(self.last_pcm, int(self.repeat.get()))
         except ValueError:
             self.status.configure(text='Record a sequence and choose 1–100 repeats.')
 
@@ -136,6 +296,7 @@ class Diagnostics:
             old, self.unit.meter = self.unit.meter, Meter()
         if old is None:
             return
+        self.peak = old.peak
         state = 'No stream' if not old.frames else 'PCM' if any(old.peak) else 'Silence'
         self.audio.configure(text=f'{state}   ·   L {old.peak[0]}    R {old.peak[1]}   ·   before host volume')
         self.bars.delete('all')
@@ -155,14 +316,26 @@ class Diagnostics:
 
     def tick(self, now):
         if self.unit.disconnected.is_set():
+            self.fail('DM-404 disconnected')
             self.close()
             return
         tape = self.tape
         if tape.recording:
-            self.status.configure(text=f'Recording · {len(tape.events)} events · {now-tape.start:.1f} s')
+            marks = sum(name == 'screen' for _, name, _ in tape.events)
+            self.status.configure(text=f'Recording · {len(tape.events)} events · {marks} screens · {now-tape.start:.1f} s')
         if tape.playing:
-            tape.tick(now)
-            self.status.configure(text=f'Replaying {tape.loop}/{tape.count}' if tape.playing else 'Replay complete')
+            if self.frames != self.unit.audio_frames:
+                self.frames, self.last_pcm = self.unit.audio_frames, now
+            if now-self.last_pcm >= 5:
+                self.fail('PCM stalled for 5 s')
+                return
+            try:
+                tape.tick(now, self.unit.frame)
+            except TimeoutError as exc:
+                self.fail(str(exc))
+                return
+            label = 'Waiting for screen' if tape.waiting is not None else 'Replaying'
+            self.status.configure(text=f'{label} {tape.loop}/{tape.count}' if tape.playing else 'Replay complete')
         if now >= self.next_audio:
             self.next_audio = now + .15
             self._meter()
