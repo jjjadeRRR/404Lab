@@ -508,6 +508,7 @@ class Emulator:
         self._audio_batch = bytearray()
         self._stopped = threading.Event()
         self.audio_peak = 0
+        self.meter = None  # optional windowed stereo meter, protected by lock
         self.frame = bytes(FRAME_BYTES)
         self.frames = 0
         self.audio_frames = 0
@@ -695,6 +696,8 @@ class Emulator:
                             size -= size % 4
                             self.audio_frames += size//4
                             samples = struct.unpack(f'<{size//2}h', payload[:size])
+                            if self.meter is not None:
+                                self.meter.add(samples)
                             peak = max(map(abs, samples), default=0)
                             self.audio_peak = max(self.audio_peak, peak)
                             if peak:

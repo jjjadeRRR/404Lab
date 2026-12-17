@@ -92,11 +92,51 @@ def main(argv=None):
     p.add_argument('package')
     p.add_argument('mod')
     p.add_argument('base')
+    from .fault import word
+    p = sub.add_parser('crash', help='decode hexadecimal fault_screen words offline')
+    for key in ('pc', 'lr', 'cfsr', 'bfar', 'mmfar', 'hfsr'):
+        p.add_argument('--'+key, type=word, required=key in ('pc', 'lr', 'cfsr'))
+    p.add_argument('--manifest', help='manifest.json for the exact build, for nearest symbols')
+    for name, description in [('stress', 'repeat a route on one boot and sample heap and audio'),
+                              ('audio-diff', 'compare per-step stereo peaks on two boots')]:
+        p = sub.add_parser(name, help=description)
+        p.add_argument('file', help='APP1 image')
+        if name == 'audio-diff':
+            p.add_argument('candidate', help='second APP1 image')
+            p.add_argument('--tolerance', type=int, default=0, help='absolute tolerance in PCM peak units')
+        else:
+            p.add_argument('--min-biggest', type=int, default=0, help='stop below this contiguous byte count')
+            p.add_argument('--require-audio', type=int, action='append', default=[], help='one-based step to check for silence; repeatable')
+            p.add_argument('--svg', help='new heap chart file')
+        p.add_argument('--drive', required=name == 'audio-diff', help='internal drive image (temporary overlay)')
+        p.add_argument('--sd', help='SD image (temporary overlay)')
+        p.add_argument('--step', action='append', required=True, help='press, chord or VALUE turn, e.g. PAD1, SHIFT+PAD12, ~1')
+        p.add_argument('--repeat', type=int, default=1, help='route repetitions per boot')
     a = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         # Windows consoles and pipes default to a local code page; facts and notes hold UTF-8 text (dashes, Russian).
         if hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8', errors='replace')
+    if a.command in ('stress', 'audio-diff', 'crash'):
+        try:
+            if a.command == 'crash':
+                from .fault import analyze
+                manifest = None
+                if a.manifest:
+                    with open(a.manifest, encoding='utf-8') as f:
+                        manifest = json.load(f)
+                    if not isinstance(manifest, dict) or not isinstance(manifest.get('symbols'), dict):
+                        raise ValueError('expected build manifest with symbols')
+                report = analyze(a.pc, a.lr, a.cfsr, manifest, bfar=a.bfar, mmfar=a.mmfar, hfsr=a.hfsr)
+                code = 0
+            else:
+                from .trials import run
+                report, code = run(a)
+            print(json.dumps(report, indent=2))
+            return code
+        except (OSError, RuntimeError, ValueError, TypeError, KeyError) as error:
+            print(f'refused: {error}', file=sys.stderr)
+            return 2
     if a.command == 'gui':
         from .gui import run
         try:

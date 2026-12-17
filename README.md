@@ -8,6 +8,8 @@ Open knowledge base with SHA-256 verifiable facts and CLI toolchain (`lab404`) f
 
 404Lab **ships no firmware** (bring your own `SP404MKII_APP1.bin`) and is **not affiliated** with or endorsed by Roland. Example mods are verified on the emulator; one `quick_system` build (DOOM OS 0.7.4) has been tested on a physical **unit**, whereas builds produced through `package` have not been run on hardware. See [Hardware Findings](docs/ON_A_UNIT.md) and [Status](docs/STATUS.md).
 
+[Diagnostics: stress runs, heap charts, stereo regression and fault reports](docs/TRIALS.md)
+
 ## How it works
 
 ```mermaid
