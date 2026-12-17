@@ -511,6 +511,7 @@ class Emulator:
         self.frame = bytes(FRAME_BYTES)
         self.frames = 0
         self.audio_frames = 0
+        self.nonzero_audio_packets = 0
         self.bmc_packets = []
         self.leds = {}
         self._led_pending = {}
@@ -694,7 +695,10 @@ class Emulator:
                             size -= size % 4
                             self.audio_frames += size//4
                             samples = struct.unpack(f'<{size//2}h', payload[:size])
-                            self.audio_peak = max(self.audio_peak, max(map(abs, samples), default=0))
+                            peak = max(map(abs, samples), default=0)
+                            self.audio_peak = max(self.audio_peak, peak)
+                            if peak:
+                                self.nonzero_audio_packets += 1
                         elif kind == MSG_BMC:
                             self.bmc_packets.append(payload)
                             self._read_leds(payload, time.monotonic())
@@ -892,22 +896,36 @@ class Emulator:
         w = self.words(block, 15)
         start, size, head = w[12], w[5], block+0x20
         end = start+size
-        free = biggest = pieces = 0
+        if size < 12 or end > 1 << 32:
+            raise RuntimeError(f'invalid malloc pool at 0x{start:08X}, size {size}')
+        # Read each piece and its list link together. The VM keeps running, so
+        # reject inconsistent snapshots rather than counting a piece twice.
+        spans = {}
         node = w[8]
         while node != head:
-            if pieces >= 4000 or not start+8 <= node < end:
-                raise RuntimeError(f'the pool walk left the pool at 0x{node:08X}')
             piece = node-8
-            following = self.words(piece, 1)[0] & ~7
+            if piece in spans:
+                raise RuntimeError(f'free-list cycle at 0x{node:08X}')
+            if len(spans) >= 4000 or not start <= piece <= end-12 or piece % 4:
+                raise RuntimeError(f'the pool walk left the pool at 0x{node:08X}')
+            link, _, node = self.words(piece, 3)
+            following = link & ~7
             stop = following if piece < following <= end else end
+            if stop < piece+12:
+                raise RuntimeError(f'free piece too small at 0x{piece:08X}')
+            spans[piece] = stop
+        free = biggest = 0
+        previous_end = start
+        for piece, stop in sorted(spans.items()):
+            if piece < previous_end:
+                raise RuntimeError(f'overlapping free pieces at 0x{piece:08X}')
             free += stop-piece
             biggest = max(biggest, stop-piece)
-            pieces += 1
-            node = self.words(node, 1)[0]
-        return dict(free=free, biggest=biggest, pieces=pieces, start=start, size=size)
+            previous_end = stop
+        return dict(free=free, biggest=biggest, pieces=len(spans), start=start, size=size)
 
-    def diagnose(self):
-        """What a stuck unit was doing, for the record of a failure: where the processor is, whether it moves, whether frames and audio still arrive, and the host's condition."""
+    def diagnose(self, *, include_pool=False):
+        """Sample CPU, display, PCM and host activity. Opt into the stock heap walk only on compatible images."""
         def threads():
             out = []
             for task in Path(f'/proc/{self.process.pid}/task').glob('*'):
@@ -917,7 +935,8 @@ class Emulator:
                     pass
             return sorted(out)
         with self.lock:
-            report = dict(frames=self.frames, audio_frames=self.audio_frames, bmc_packets=len(self.bmc_packets), first_bmc=[p.hex() for p in self.bmc_packets[:8]], process=self.process.poll())
+            report = dict(frames=self.frames, audio_frames=self.audio_frames, nonzero_audio_packets=self.nonzero_audio_packets,
+                          bmc_packets=len(self.bmc_packets), first_bmc=[p.hex() for p in self.bmc_packets[:8]], process=self.process.poll())
         try:
             report['status'] = self._monitor('info status')
             report['registers'] = self._monitor('info registers')
@@ -926,7 +945,13 @@ class Emulator:
         except OSError as e:
             report['monitor_error'] = repr(e)
         with self.lock:
-            report.update(frames_later=self.frames, audio_frames_later=self.audio_frames, bmc_packets_later=len(self.bmc_packets))
+            report.update(frames_later=self.frames, audio_frames_later=self.audio_frames,
+                          nonzero_audio_packets_later=self.nonzero_audio_packets, bmc_packets_later=len(self.bmc_packets))
+        if include_pool:
+            try:
+                report['malloc_pool'] = self.malloc_pool()
+            except (OSError, RuntimeError) as e:
+                report['malloc_pool_error'] = str(e)
         report['threads'] = threads()
         report['output_tail'] = self.output_tail()
         report['host'] = {}

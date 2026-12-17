@@ -53,6 +53,26 @@ DM-404 limits:
 - The optional DaisySP-based FX engine models 48 effects. Its output can differ from hardware.
 - Execution timing does not match physical hardware.
 
+### Diagnosing silent playback and memory pressure
+
+In a running DM-404 session, take a baseline **before** the input. A short sound may be over by the time `press` returns. No audio output device or sink is required.
+
+```python
+with unit.lock:
+    frames, packets = unit.audio_frames, unit.nonzero_audio_packets
+unit.press('PAD1')
+with unit.lock:
+    received = unit.audio_frames - frames
+    nonzero = unit.nonzero_audio_packets - packets
+print(received, nonzero)
+```
+
+- No new frames: check the VM and its link before drawing conclusions about silence.
+- New frames but no nonzero packets: the received stereo PCM was silent in this interval.
+- Nonzero packets: at least one sample was nonzero. This does not identify the source, prove audibility, or test host playback. Packet counts are not durations. `audio_peak` may still reflect an earlier sound.
+
+`unit.diagnose()` includes both counters before and after its observation interval. On a compatible stock heap (`st.mem.heap-walk`), use `unit.diagnose(include_pool=True)` to add a `malloc_pool` snapshot. Compare `biggest` with `free` (bytes): a single allocation needs a contiguous piece plus allocator overhead. A single snapshot cannot establish a leak. The walk is not atomic; cycles or overlapping pieces can indicate a changing list. In that case the report contains `malloc_pool_error` instead of unreliable totals. A direct `unit.malloc_pool()` call raises `RuntimeError` for inconsistent records.
+
 ### Native 2D preview
 
 The preview requires a desktop session, Python with Tk support, DM-404, and a local `SP404MKII_APP1.bin`. Run `python -m lab404 doctor` to check for Tk, QEMU, the internal drive, fatimg, and the FX library.

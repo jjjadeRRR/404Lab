@@ -85,7 +85,12 @@ class WholeFirmware(unittest.TestCase):
     def test_a_stuck_unit_can_describe_itself(self):
         with Emulator(STOCK.read_bytes()) as unit:
             boot(unit)
-            report = unit.diagnose()
+            report = unit.diagnose(include_pool=True)
+        pool = report['malloc_pool']
+        self.assertGreater(pool['biggest'], 0)
+        self.assertLessEqual(pool['biggest'], pool['free'])
+        self.assertLessEqual(pool['free'], pool['size'])
+        self.assertGreaterEqual(report['nonzero_audio_packets_later'], report['nonzero_audio_packets'])
         self.assertRegex(report['registers'], r'R15=[0-9a-f]{8}')
         self.assertEqual(report['status'], 'VM status: running')
         self.assertGreater(report['audio_frames_later'], report['audio_frames'])
